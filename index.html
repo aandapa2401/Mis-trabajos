@@ -1,19 +1,16 @@
 <!DOCTYPE html>
-<!-- Declaramos que el documento usa el estándar moderno HTML5 -->
+<!-- Indicamos al navegador que la página está escrita en HTML5 y en español -->
 <html lang="es">
 <head>
-    <!-- Codificación UTF-8 para que se vean bien las tildes (Álvaro, Práctica) y la ñ -->
+    <!-- Permite que se vean bien las tildes (Álvaro, Práctica) y la ñ -->
     <meta charset="UTF-8">
-    <!-- Hace que la página se adapte correctamente al tamaño de móviles y tabletas -->
+    <!-- Adapta el tamaño de la página a pantallas de móvil y tablet -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Título que aparece en la pestaña del navegador -->
     <title>Portafolio de Álvaro Andrades Aparicio</title>
 
     <style>
-        /* =====================================================================
-           1. VARIABLES DE COLOR (Paleta estilo atardecer GTA VI)
-           Guardar los colores aquí permite reutilizarlos y cambiarlos fácil.
-           ===================================================================== */
+        /* Colores principales de la página (estilo atardecer GTA VI) */
         :root {
             --fondo-tarjeta: rgba(18, 10, 31, 0.90);
             --rosa-neon: #ff5ca8;
@@ -24,34 +21,25 @@
             --texto-suave: #e2d4f0;
         }
 
-        /* =====================================================================
-           2. REINICIO BÁSICO DE MÁRGENES Y CAJAS
-           box-sizing: border-box evita que los bordes o rellenos deformen las cajas.
-           ===================================================================== */
+        /* Quitamos los márgenes por defecto del navegador para controlar bien los espacios */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        /* =====================================================================
-           3. ESTILO GENERAL DEL CUERPO (Fondo degradado estilo GTA VI)
-           ===================================================================== */
+        /* Fondo de toda la página con degradado de morado a rosa y naranja */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             padding: 40px 20px;
             color: var(--texto-blanco);
-            /* Degradado diagonal desde morado nocturno hasta rosa y naranja atardecer */
             background: linear-gradient(135deg, #1b0b2e 0%, #5b1865 35%, #d9387a 72%, #ff8a3d 100%);
             position: relative;
             overflow-x: hidden;
         }
 
-        /* =====================================================================
-           4. ELEMENTOS DECORATIVOS DE APLICACIONES WEB EN EL FONDO
-           Son etiquetas sueltas semitransparentes que decoran sin molestar.
-           ===================================================================== */
+        /* Palabras y etiquetas de código decorativas que quedan de fondo */
         .bg-decor {
             position: fixed;
             font-family: 'Consolas', 'Courier New', monospace;
@@ -66,9 +54,7 @@
         .decor-3 { bottom: 14%; left: 5%; font-size: 2.6rem; transform: rotate(8deg); }
         .decor-4 { bottom: 8%; right: 6%; font-size: 3.4rem; transform: rotate(-8deg); }
 
-        /* =====================================================================
-           5. CONTENEDOR PRINCIPAL CENTRADO
-           ===================================================================== */
+        /* Caja principal centrada donde va todo el contenido */
         .container {
             position: relative;
             z-index: 1;
@@ -82,14 +68,11 @@
             backdrop-filter: blur(8px);
         }
 
-        /* =====================================================================
-           6. CABECERA (Insignias técnicas, título principal y presentación)
-           ===================================================================== */
+        /* Cabecera con las etiquetas del módulo, el título y la presentación */
         header {
             margin-bottom: 28px;
         }
 
-        /* Barra superior con iconos y etiquetas de Aplicaciones Web */
         .tech-badges {
             display: flex;
             flex-wrap: wrap;
@@ -111,7 +94,7 @@
             border-radius: 999px;
         }
 
-        /* Título principal (H1): degradado de colores neón */
+        /* Título principal con degradado de color */
         h1 {
             font-size: 2.25rem;
             line-height: 1.2;
@@ -121,16 +104,13 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Párrafo de presentación */
         .subtitle {
             color: var(--texto-suave);
             font-size: 1.03rem;
             line-height: 1.55;
         }
 
-        /* =====================================================================
-           7. CAJA DESTACADA DE ACCESO RÁPIDO (Examen Drive + Repositorio GitHub)
-           ===================================================================== */
+        /* Recuadro destacado para entrar a la carpeta general de Drive y a GitHub */
         .drive-box {
             background: linear-gradient(90deg, rgba(255, 77, 166, 0.20), rgba(255, 148, 77, 0.20));
             border: 1.5px solid var(--naranja-atardecer);
@@ -155,14 +135,14 @@
             line-height: 1.5;
         }
 
-        /* Contenedor flexible para colocar los dos botones principales lado a lado */
+        /* Coloca los dos botones principales uno al lado del otro */
         .action-buttons {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
         }
 
-        /* Botón principal naranja/rosa para el Drive */
+        /* Botón principal para abrir Google Drive */
         .btn-drive {
             display: inline-flex;
             align-items: center;
@@ -182,7 +162,7 @@
             box-shadow: 0 6px 20px rgba(255, 120, 160, 0.55);
         }
 
-        /* Botón secundario cian neón para el repositorio de GitHub */
+        /* Botón secundario para abrir el repositorio de GitHub */
         .btn-github {
             display: inline-flex;
             align-items: center;
@@ -204,9 +184,7 @@
             box-shadow: 0 6px 20px rgba(124, 247, 255, 0.3);
         }
 
-        /* =====================================================================
-           8. LISTADO DE TRABAJOS Y PRÁCTICAS EN GOOGLE DRIVE
-           ===================================================================== */
+        /* Título y lista de las carpetas de trabajos y prácticas */
         h2.section-title {
             font-size: 1.32rem;
             color: #ff7eb6;
@@ -226,7 +204,7 @@
             margin-bottom: 12px;
         }
 
-        /* Tarjeta interactiva para cada carpeta de prácticas */
+        /* Estilo de cada tarjeta de práctica */
         ul.works-list a {
             display: flex;
             justify-content: space-between;
@@ -241,7 +219,7 @@
             transition: all 0.2s ease;
         }
 
-        /* Efecto al pasar el ratón por encima de una práctica */
+        /* Efecto al pasar el ratón por encima de cada práctica */
         ul.works-list a:hover {
             background: rgba(255, 77, 166, 0.22);
             border-color: var(--cian-neon);
@@ -286,9 +264,7 @@
             font-weight: 700;
         }
 
-        /* =====================================================================
-           9. PIE DE PÁGINA (FOOTER)
-           ===================================================================== */
+        /* Pie de página inferior */
         footer {
             margin-top: 28px;
             padding-top: 16px;
@@ -298,9 +274,7 @@
             color: #cbb8df;
         }
 
-        /* =====================================================================
-           10. DISEÑO ADAPTABLE (RESPONSIVE) PARA PANTALLAS PEQUEÑAS
-           ===================================================================== */
+        /* Ajuste para que se vea ordenado en pantallas de móvil */
         @media (max-width: 640px) {
             .container { padding: 24px 18px; }
             h1 { font-size: 1.75rem; }
@@ -311,21 +285,19 @@
 </head>
 <body>
 
-    <!-- Elementos decorativos de código web repartidos por el fondo -->
+    <!-- Etiquetas de código decorativas en el fondo -->
     <span class="bg-decor decor-1" aria-hidden="true">&lt;html&gt;</span>
     <span class="bg-decor decor-2" aria-hidden="true">{ css3 }</span>
     <span class="bg-decor decor-3" aria-hidden="true">&lt;/body&gt;</span>
     <span class="bg-decor decor-4" aria-hidden="true">2.º SMR</span>
 
-    <!-- Contenedor principal de la página -->
+    <!-- Contenedor principal que agrupa toda la web -->
     <div class="container">
 
-        <!-- CABECERA DE LA PÁGINA -->
+        <!-- Cabecera con las etiquetas del módulo, título y presentación -->
         <header>
-            <!-- Etiquetas e iconos SVG relacionados con Aplicaciones Web -->
             <div class="tech-badges">
                 <span class="tech-pill">
-                    <!-- Icono vectorial SVG de código -->
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <polyline points="16 18 22 12 16 6"></polyline>
                         <polyline points="8 6 2 12 8 18"></polyline>
@@ -333,7 +305,6 @@
                     HTML5 &amp; CSS3
                 </span>
                 <span class="tech-pill">
-                    <!-- Icono vectorial SVG de servidor -->
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <rect x="2" y="3" width="20" height="8" rx="2"></rect>
                         <rect x="2" y="13" width="20" height="8" rx="2"></rect>
@@ -343,43 +314,42 @@
                 <span class="tech-pill">Aplicaciones Web · 2.º SMR</span>
             </div>
 
-            <!-- Título principal único de la página (H1) -->
+            <!-- Título principal de la página -->
             <h1>Portafolio de Álvaro Andrades Aparicio</h1>
 
-            <!-- Texto de presentación -->
+            <!-- Breve descripción personal -->
             <p class="subtitle">
                 Hola, soy Álvaro, Andrades Aparicio. Aquí reúno mis trabajos, prácticas y proyectos de Aplicaciones Web.
             </p>
         </header>
 
-        <!-- CONTENIDO PRINCIPAL DE LA WEB -->
+        <!-- Contenido principal -->
         <main>
-            <!-- BLOQUE DESTACADO: Acceso directo a la carpeta del examen y al repositorio de GitHub -->
+            <!-- Bloque con los enlaces directos a la carpeta general de Drive y a GitHub -->
             <section class="drive-box" aria-label="Accesos principales">
                 <h2>
-                    <!-- Icono vectorial de carpeta -->
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                     </svg>
                     Drive de Aplicaciones Web y Repositorio GitHub
                 </h2>
                 <p>
-                    Acceso directo a la carpeta del <strong>Examen práctico HTML y CSS</strong> en Google Drive (donde se irá actualizando el documento) y al código fuente en GitHub.
+                    Acceso directo a la carpeta general de mi Drive con todos los trabajos y al código fuente en GitHub.
                 </p>
                 <div class="action-buttons">
-                    <!-- Enlace real a tu carpeta de Drive del Examen práctico HTML y CSS -->
-                    <a class="btn-drive" href="https://drive.google.com/drive/folders/1fwc58HngdyQ0MghBIH5bt8gF54JjNhyk?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                        📂 Examen práctico HTML y CSS (Drive)
+                    <!-- Enlace a la carpeta general de Aplicaciones Web en Google Drive -->
+                    <a class="btn-drive" href="https://drive.google.com/drive/folders/1jhf91SSRtYvnhz6kfICtaRw8Cx8qDUsm?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                        📂 Abrir Drive de Aplicaciones Web
                     </a>
 
-                    <!-- Enlace real a tu repositorio en GitHub -->
+                    <!-- Enlace a mi repositorio de GitHub -->
                     <a class="btn-github" href="https://github.com/aandapa2401/Mis-trabajos" target="_blank" rel="noopener noreferrer">
                         💻 Ver repositorio en GitHub
                     </a>
                 </div>
             </section>
 
-            <!-- SECCIÓN CON TODAS LAS CARPETAS DE TRABAJOS Y PRÁCTICAS DE DRIVE -->
+            <!-- Lista con los enlaces individuales a cada carpeta de prácticas en Drive -->
             <section aria-label="Listado de trabajos y prácticas">
                 <h2 class="section-title">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -389,9 +359,8 @@
                     Trabajos y prácticas realizadas
                 </h2>
 
-                <!-- Lista desordenada con enlaces reales a cada carpeta de Google Drive -->
                 <ul class="works-list">
-                    <!-- Carpeta del Examen Práctico -->
+                    <!-- Carpeta del examen práctico -->
                     <li>
                         <a href="https://drive.google.com/drive/folders/1fwc58HngdyQ0MghBIH5bt8gF54JjNhyk?usp=drive_link" target="_blank" rel="noopener noreferrer">
                             <div class="work-info">
@@ -461,7 +430,7 @@
                         </a>
                     </li>
 
-                    <!-- Trabajo en Grupo -->
+                    <!-- Trabajo en grupo -->
                     <li>
                         <a href="https://drive.google.com/drive/folders/1ESEEuWSqjMxY0ygmTScCTbSUry9PjhWu?usp=drive_link" target="_blank" rel="noopener noreferrer">
                             <div class="work-info">
@@ -478,7 +447,7 @@
             </section>
         </main>
 
-        <!-- PIE DE PÁGINA -->
+        <!-- Pie de página -->
         <footer>
             <p>Álvaro Andrades Aparicio · Módulo de Aplicaciones Web (2.º SMR)</p>
         </footer>
