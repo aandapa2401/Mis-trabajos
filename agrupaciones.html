@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrupaciones - Álvaro Andrades Aparicio</title>
+    <!-- Usamos la misma hoja de estilos para mantener los colores y la estructura -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Cabecera fija superior -->
+    <header class="cabecera-fija">
+        <h1>Examen AW — Álvaro Andrades Aparicio (Cabecera Fija)</h1>
+    </header>
+
+    <div class="contenedor-general">
+
+        <!-- Menú lateral izquierdo -->
+        <nav class="menu-lateral" aria-label="Menú principal">
+            <h2>ENLACES con hover:</h2>
+            <ul>
+                <li><a href="index.html">Carnaval Cádiz</a></li>
+                <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a></li>
+                <li><a href="https://drive.google.com/drive/folders/1jhf91SSRtYvnhz6kfICtaRw8Cx8qDUsm?usp=drive_link" target="_blank" rel="noopener noreferrer">Enlace a mi Drive AW</a></li>
+                <li><a href="agrupaciones.html" class="enlace-amarillo">Agrupaciones (2ª web)</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenido de la segunda página -->
+        <main class="contenido-principal">
+            <section class="rejilla-cajas" aria-label="Modalidades del Carnaval">
+
+                <!-- Caja 1: Información sobre chirigotas y comparsas -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Chirigotas y Comparsas</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <h3>Modalidades principales</h3>
+                        <p>
+                            La <strong>chirigota</strong> se caracteriza por el humor, la gracia gaditana y sus cuplés llenos de doble sentido para hacer reír al público.
+                        </p>
+                        <p>
+                            La <strong>comparsa</strong> tiene un tono más serio y poético, destacando por la fuerza de sus voces y la crítica social en sus pasodobles.
+                        </p>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Agrupaciones del Falla</p>
+                    </div>
+                </article>
+
+                <!-- Caja 2: Fotografía del teatro -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Escenario del COAC</h2>
+                    </div>
+                    <div class="cuerpo-caja cuerpo-imagen">
+                        <figure>
+                            <img src="img/Gran_Teatro_Falla.jpg" alt="Gran Teatro Falla de Cádiz">
+                            <figcaption>Lugar donde cantan todas las agrupaciones en febrero.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Gran Teatro Falla (Cádiz)</p>
+                    </div>
+                </article>
+
+                <!-- Caja 3: Tabla con el número de componentes por modalidad -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Componentes</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <table class="tabla-carnaval">
+                            <caption>Número de integrantes por grupo</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Dato</th>
+                                    <th scope="col">Coro</th>
+                                    <th scope="col">Comp.</th>
+                                    <th scope="col">Chirig.</th>
+                                    <th scope="col">Cuart.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mínimo</td>
+                                    <td>18</td>
+                                    <td>10</td>
+                                    <td>7</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>Máximo</td>
+                                    <td>45</td>
+                                    <td>15</td>
+                                    <td>12</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr class="fila-combinada">
+                                    <td colspan="5">Reglamento oficial del concurso</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Pie de la tabla</p>
+                    </div>
+                </article>
+
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Pie fijo inferior con degradado lineal -->
+    <footer class="pie-fijo">
+        <p>PIE FIJO CON GRADIENTE LINEAL DE COLOR — Álvaro Andrades Aparicio</p>
+    </footer>
+
+</body>
+</html>

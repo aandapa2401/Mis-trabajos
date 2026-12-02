@@ -1,457 +1,130 @@
 <!DOCTYPE html>
-<!-- Indicamos al navegador que la página está escrita en HTML5 y en español -->
 <html lang="es">
 <head>
-    <!-- Permite que se vean bien las tildes (Álvaro, Práctica) y la ñ -->
     <meta charset="UTF-8">
-    <!-- Adapta el tamaño de la página a pantallas de móvil y tablet -->
+    <!-- Hace que la web se adapte bien al ancho de cualquier pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título que aparece en la pestaña del navegador -->
-    <title>Portafolio de Álvaro Andrades Aparicio</title>
-
-    <style>
-        /* Colores principales de la página (estilo atardecer GTA VI) */
-        :root {
-            --fondo-tarjeta: rgba(18, 10, 31, 0.90);
-            --rosa-neon: #ff5ca8;
-            --naranja-atardecer: #ff944d;
-            --dorado-calido: #ffc371;
-            --cian-neon: #7cf7ff;
-            --texto-blanco: #ffffff;
-            --texto-suave: #e2d4f0;
-        }
-
-        /* Quitamos los márgenes por defecto del navegador para controlar bien los espacios */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Fondo de toda la página con degradado de morado a rosa y naranja */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            padding: 40px 20px;
-            color: var(--texto-blanco);
-            background: linear-gradient(135deg, #1b0b2e 0%, #5b1865 35%, #d9387a 72%, #ff8a3d 100%);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Palabras y etiquetas de código decorativas que quedan de fondo */
-        .bg-decor {
-            position: fixed;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-weight: 800;
-            color: rgba(255, 255, 255, 0.07);
-            user-select: none;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .decor-1 { top: 6%; left: 4%; font-size: 3.2rem; transform: rotate(-10deg); }
-        .decor-2 { top: 18%; right: 5%; font-size: 2.8rem; transform: rotate(12deg); }
-        .decor-3 { bottom: 14%; left: 5%; font-size: 2.6rem; transform: rotate(8deg); }
-        .decor-4 { bottom: 8%; right: 6%; font-size: 3.4rem; transform: rotate(-8deg); }
-
-        /* Caja principal centrada donde va todo el contenido */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 860px;
-            margin: 0 auto;
-            background: var(--fondo-tarjeta);
-            border: 2px solid var(--rosa-neon);
-            border-radius: 18px;
-            padding: 36px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 92, 168, 0.28);
-            backdrop-filter: blur(8px);
-        }
-
-        /* Cabecera con las etiquetas del módulo, el título y la presentación */
-        header {
-            margin-bottom: 28px;
-        }
-
-        .tech-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .tech-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(124, 247, 255, 0.45);
-            color: var(--cian-neon);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
-
-        /* Título principal con degradado de color */
-        h1 {
-            font-size: 2.25rem;
-            line-height: 1.2;
-            margin-bottom: 12px;
-            background: linear-gradient(90deg, #ff7eb6, #ffc371, #7cf7ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            color: var(--texto-suave);
-            font-size: 1.03rem;
-            line-height: 1.55;
-        }
-
-        /* Recuadro destacado para entrar a la carpeta general de Drive y a GitHub */
-        .drive-box {
-            background: linear-gradient(90deg, rgba(255, 77, 166, 0.20), rgba(255, 148, 77, 0.20));
-            border: 1.5px solid var(--naranja-atardecer);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 32px;
-        }
-
-        .drive-box h2 {
-            font-size: 1.2rem;
-            color: var(--dorado-calido);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .drive-box p {
-            font-size: 0.94rem;
-            color: #f3e8ff;
-            margin-bottom: 16px;
-            line-height: 1.5;
-        }
-
-        /* Coloca los dos botones principales uno al lado del otro */
-        .action-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        /* Botón principal para abrir Google Drive */
-        .btn-drive {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.94rem;
-            color: #140824;
-            background: linear-gradient(90deg, #ff66b3, #ffa64d);
-            padding: 12px 20px;
-            border-radius: 9px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-drive:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 120, 160, 0.55);
-        }
-
-        /* Botón secundario para abrir el repositorio de GitHub */
-        .btn-github {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.94rem;
-            color: var(--cian-neon);
-            background: rgba(124, 247, 255, 0.12);
-            border: 1.5px solid var(--cian-neon);
-            padding: 12px 20px;
-            border-radius: 9px;
-            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-github:hover {
-            background: rgba(124, 247, 255, 0.24);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(124, 247, 255, 0.3);
-        }
-
-        /* Título y lista de las carpetas de trabajos y prácticas */
-        h2.section-title {
-            font-size: 1.32rem;
-            color: #ff7eb6;
-            margin-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 126, 182, 0.35);
-            padding-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        ul.works-list {
-            list-style: none;
-        }
-
-        ul.works-list li {
-            margin-bottom: 12px;
-        }
-
-        /* Estilo de cada tarjeta de práctica */
-        ul.works-list a {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--texto-blanco);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 126, 182, 0.35);
-            border-radius: 11px;
-            padding: 15px 18px;
-            transition: all 0.2s ease;
-        }
-
-        /* Efecto al pasar el ratón por encima de cada práctica */
-        ul.works-list a:hover {
-            background: rgba(255, 77, 166, 0.22);
-            border-color: var(--cian-neon);
-            transform: translateX(5px);
-        }
-
-        .work-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .work-icon {
-            font-size: 1.25rem;
-        }
-
-        .work-name {
-            font-weight: 600;
-            font-size: 0.98rem;
-        }
-
-        .work-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .badge-topic {
-            font-size: 0.74rem;
-            background: rgba(255, 195, 113, 0.16);
-            color: var(--dorado-calido);
-            border: 1px solid rgba(255, 195, 113, 0.4);
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-weight: 600;
-        }
-
-        .tag {
-            font-size: 0.8rem;
-            color: var(--cian-neon);
-            font-weight: 700;
-        }
-
-        /* Pie de página inferior */
-        footer {
-            margin-top: 28px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            text-align: center;
-            font-size: 0.84rem;
-            color: #cbb8df;
-        }
-
-        /* Ajuste para que se vea ordenado en pantallas de móvil */
-        @media (max-width: 640px) {
-            .container { padding: 24px 18px; }
-            h1 { font-size: 1.75rem; }
-            ul.works-list a { flex-direction: column; align-items: flex-start; }
-            .work-meta { width: 100%; justify-content: space-between; }
-        }
-    </style>
+    <title>Carnaval de Cádiz - Álvaro Andrades Aparicio</title>
+    <!-- Enlace relativo a nuestra hoja de estilos dentro de la carpeta css -->
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-    <!-- Etiquetas de código decorativas en el fondo -->
-    <span class="bg-decor decor-1" aria-hidden="true">&lt;html&gt;</span>
-    <span class="bg-decor decor-2" aria-hidden="true">{ css3 }</span>
-    <span class="bg-decor decor-3" aria-hidden="true">&lt;/body&gt;</span>
-    <span class="bg-decor decor-4" aria-hidden="true">2.º SMR</span>
+    <!-- Cabecera fija arriba con mi nombre completo -->
+    <header class="cabecera-fija">
+        <h1>Examen AW — Álvaro Andrades Aparicio (Cabecera Fija)</h1>
+    </header>
 
-    <!-- Contenedor principal que agrupa toda la web -->
-    <div class="container">
+    <!-- Contenedor que agrupa el menú de la izquierda y las 3 cajas del centro -->
+    <div class="contenedor-general">
 
-        <!-- Cabecera con las etiquetas del módulo, título y presentación -->
-        <header>
-            <div class="tech-badges">
-                <span class="tech-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <polyline points="16 18 22 12 16 6"></polyline>
-                        <polyline points="8 6 2 12 8 18"></polyline>
-                    </svg>
-                    HTML5 &amp; CSS3
-                </span>
-                <span class="tech-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <rect x="2" y="3" width="20" height="8" rx="2"></rect>
-                        <rect x="2" y="13" width="20" height="8" rx="2"></rect>
-                    </svg>
-                    LAMP &amp; XAMPP
-                </span>
-                <span class="tech-pill">Aplicaciones Web · 2.º SMR</span>
-            </div>
+        <!-- Menú lateral izquierdo con enlaces y efecto hover en óvalo -->
+        <nav class="menu-lateral" aria-label="Menú principal">
+            <h2>ENLACES con hover:</h2>
+            <ul>
+                <li><a href="index.html">Carnaval Cádiz</a></li>
+                <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a></li>
+                <li><a href="https://drive.google.com/drive/folders/1jhf91SSRtYvnhz6kfICtaRw8Cx8qDUsm?usp=drive_link" target="_blank" rel="noopener noreferrer">Enlace a mi Drive AW</a></li>
+                <!-- Último enlace en amarillo hacia la segunda página HTML -->
+                <li><a href="agrupaciones.html" class="enlace-amarillo">Agrupaciones (2ª web)</a></li>
+            </ul>
+        </nav>
 
-            <!-- Título principal de la página -->
-            <h1>Portafolio de Álvaro Andrades Aparicio</h1>
+        <!-- Zona principal donde van las 3 cajas alineadas en horizontal -->
+        <main class="contenido-principal">
+            <section class="rejilla-cajas" aria-label="Contenido del Carnaval de Cádiz">
 
-            <!-- Breve descripción personal -->
-            <p class="subtitle">
-                Hola, soy Álvaro, Andrades Aparicio. Aquí reúno mis trabajos, prácticas y proyectos de Aplicaciones Web.
-            </p>
-        </header>
+                <!-- Caja 1: Texto sobre la historia y origen del Carnaval -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Caja a la Izquierda</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <h3>Origen e historia del Carnaval</h3>
+                        <p>
+                            El <strong>Carnaval de Cádiz</strong> es una de las fiestas más conocidas de España y está declarado de Interés Turístico Internacional. Su origen viene del siglo XVI, cuando Cádiz era uno de los puertos más importantes y recibía mucha influencia de comerciantes venecianos y genoveses.
+                        </p>
+                        <p>
+                            De esa mezcla nacieron las máscaras, el papelillo y la costumbre de cantar coplas con humor y crítica sobre todo lo que pasa en la ciudad y en el mundo.
+                        </p>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Historia y Tradición</p>
+                    </div>
+                </article>
 
-        <!-- Contenido principal -->
-        <main>
-            <!-- Bloque con los enlaces directos a la carpeta general de Drive y a GitHub -->
-            <section class="drive-box" aria-label="Accesos principales">
-                <h2>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                    Drive de Aplicaciones Web y Repositorio GitHub
-                </h2>
-                <p>
-                    Acceso directo a la carpeta general de mi Drive con todos los trabajos y al código fuente en GitHub.
-                </p>
-                <div class="action-buttons">
-                    <!-- Enlace a la carpeta general de Aplicaciones Web en Google Drive -->
-                    <a class="btn-drive" href="https://drive.google.com/drive/folders/1jhf91SSRtYvnhz6kfICtaRw8Cx8qDUsm?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                        📂 Abrir Drive de Aplicaciones Web
-                    </a>
+                <!-- Caja 2: Imagen centrada del Gran Teatro Falla -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Caja Centro</h2>
+                    </div>
+                    <div class="cuerpo-caja cuerpo-imagen">
+                        <figure>
+                            <!-- Ruta relativa a la carpeta img con su descripción alternativa -->
+                            <img src="img/Gran_Teatro_Falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+                            <figcaption>El Gran Teatro Falla, sede oficial del concurso de agrupaciones.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Gran Teatro Falla (Cádiz)</p>
+                    </div>
+                </article>
 
-                    <!-- Enlace a mi repositorio de GitHub -->
-                    <a class="btn-github" href="https://github.com/aandapa2401/Mis-trabajos" target="_blank" rel="noopener noreferrer">
-                        💻 Ver repositorio en GitHub
-                    </a>
-                </div>
-            </section>
+                <!-- Caja 3: Tabla de 5 columnas con la 4ª fila combinada -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Tablas</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <table class="tabla-carnaval">
+                            <caption>Horarios de actuaciones (COAC)</caption>
+                            <!-- Primera fila con los días de la semana en azul y letra blanca -->
+                            <thead>
+                                <tr>
+                                    <th scope="col">Lun</th>
+                                    <th scope="col">Mar</th>
+                                    <th scope="col">Mié</th>
+                                    <th scope="col">Jue</th>
+                                    <th scope="col">Vie</th>
+                                </tr>
+                            </thead>
+                            <!-- Cuerpo de la tabla con la primera columna en amarillo y el resto en negro -->
+                            <tbody>
+                                <tr>
+                                    <td>Coros</td>
+                                    <td>Comp.</td>
+                                    <td>Chirig.</td>
+                                    <td>Cuart.</td>
+                                    <td>Final</td>
+                                </tr>
+                                <tr>
+                                    <td>20:00</td>
+                                    <td>20:30</td>
+                                    <td>20:30</td>
+                                    <td>21:00</td>
+                                    <td>22:00</td>
+                                </tr>
+                                <!-- Cuarta fila combinando las 5 columnas y con texto en rojo -->
+                                <tr class="fila-combinada">
+                                    <td colspan="5">Pie de tabla combinado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Pie de la tabla</p>
+                    </div>
+                </article>
 
-            <!-- Lista con los enlaces individuales a cada carpeta de prácticas en Drive -->
-            <section aria-label="Listado de trabajos y prácticas">
-                <h2 class="section-title">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                    </svg>
-                    Trabajos y prácticas realizadas
-                </h2>
-
-                <ul class="works-list">
-                    <!-- Carpeta del examen práctico -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1fwc58HngdyQ0MghBIH5bt8gF54JjNhyk?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">📝</span>
-                                <span class="work-name">Examen práctico HTML Y CSS</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">Examen</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Práctica 1 -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1c1POAYai-IprvohW9kf9WWAUU6drv_5n?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">🎨</span>
-                                <span class="work-name">Práctica 1: Texto y etiquetas CSS</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">HTML &amp; CSS</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Práctica 2 -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1ol1j8wt8TbGVUy02n26hZsHTCjFbHepz?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">🧩</span>
-                                <span class="work-name">Práctica 2: Lista, div y class e id</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">Maquetación</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Práctica LAMP -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1fn3O-6rwFL5bDGMjEt3uLdsMxej5oF4c?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">🐧</span>
-                                <span class="work-name">Práctica Configuración e instalación de LAMP (Debian)</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">Servidor Linux</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Práctica XAMPP -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1DlzfCY00P5vuduWX9MJaX-rCJllkC0sO?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">🖥️</span>
-                                <span class="work-name">Práctica instalación y configuración XAMPP Windows (Host virtuales)</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">Servidor Windows</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-
-                    <!-- Trabajo en grupo -->
-                    <li>
-                        <a href="https://drive.google.com/drive/folders/1ESEEuWSqjMxY0ygmTScCTbSUry9PjhWu?usp=drive_link" target="_blank" rel="noopener noreferrer">
-                            <div class="work-info">
-                                <span class="work-icon">👥</span>
-                                <span class="work-name">Trabajo en Grupo con Exposición del tema 1</span>
-                            </div>
-                            <div class="work-meta">
-                                <span class="badge-topic">Exposición</span>
-                                <span class="tag">Abrir carpeta →</span>
-                            </div>
-                        </a>
-                    </li>
-                </ul>
             </section>
         </main>
 
-        <!-- Pie de página -->
-        <footer>
-            <p>Álvaro Andrades Aparicio · Módulo de Aplicaciones Web (2.º SMR)</p>
-        </footer>
-
     </div>
+
+    <!-- Pie de página fijo abajo con degradado lineal de colores -->
+    <footer class="pie-fijo">
+        <p>PIE FIJO CON GRADIENTE LINEAL DE COLOR — Álvaro Andrades Aparicio</p>
+    </footer>
+
 </body>
 </html>

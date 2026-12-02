@@ -1,0 +1,289 @@
+/* Quitamos los márgenes por defecto y controlamos el tamaño de las cajas con border-box */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fondo general de la página en negro y texto en blanco */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #000000;
+    color: #ffffff;
+    /* Espacio arriba y abajo para que la cabecera y el pie fijos no tapen contenido */
+    padding-top: 62px;
+    padding-bottom: 54px;
+}
+
+/* Cabecera fija arriba en color morado oscuro y letra blanca */
+.cabecera-fija {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #2e1065;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 20px;
+    border-bottom: 2px solid #7e22ce;
+}
+
+.cabecera-fija h1 {
+    font-size: 1.2rem;
+}
+
+/* Estructura principal con Flexbox para poner el menú a la izquierda y las cajas a la derecha */
+.contenedor-general {
+    display: flex;
+    min-height: calc(100vh - 116px);
+}
+
+/* Menú lateral izquierdo sobre fondo oscuro */
+.menu-lateral {
+    width: 235px;
+    flex-shrink: 0;
+    background-color: #0a0a0a;
+    padding: 22px 14px;
+    border-right: 2px solid #333333;
+}
+
+/* Título del menú en rojo y tamaño compacto */
+.menu-lateral h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #ff3b3b;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #333333;
+}
+
+.menu-lateral ul {
+    list-style: none;
+}
+
+.menu-lateral li {
+    margin-bottom: 8px;
+}
+
+/* Enlaces del menú en rojo y letra más pequeña para que quepan en una sola línea */
+.menu-lateral a {
+    display: block;
+    color: #ff3b3b;
+    background-color: #000000;
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    font-weight: bold;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+/* Último enlace del menú en color amarillo */
+.menu-lateral a.enlace-amarillo {
+    color: #facc15;
+}
+
+/* Al pasar el ratón o pulsar se rellena el óvalo de rojo con la letra en blanco */
+.menu-lateral a:hover,
+.menu-lateral a:active {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: 2px solid #ff3b3b;
+    border-radius: 999px;
+}
+
+/* El último enlace se rellena de amarillo con la letra en negro al pasar el ratón */
+.menu-lateral a.enlace-amarillo:hover,
+.menu-lateral a.enlace-amarillo:active {
+    background-color: #facc15;
+    color: #000000;
+    border: 2px solid #facc15;
+    border-radius: 999px;
+}
+
+/* Zona central con CSS Grid para colocar las 3 cajas en horizontal */
+.contenido-principal {
+    flex: 1;
+    padding: 24px;
+    background-color: #000000;
+}
+
+.rejilla-cajas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Cada una de las 3 cajas con fondo negro, bordes definidos y pie propio */
+.caja {
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+    border: 2px solid #555555;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cabecera de cada caja en negro con letra blanca */
+.cabecera-caja {
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #555555;
+}
+
+.cabecera-caja h2 {
+    font-size: 1.05rem;
+}
+
+/* Interior de cada caja en negro con letras blancas */
+.cuerpo-caja {
+    flex: 1;
+    padding: 18px;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.cuerpo-caja h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.cuerpo-caja p {
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+    color: #ffffff;
+}
+
+/* Pie de cada caja en fondo blanco con letra negra */
+.pie-caja {
+    background-color: #ffffff;
+    color: #000000;
+    text-align: center;
+    padding: 9px 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-top: 1px solid #555555;
+}
+
+/* Centrado y ajuste proporcional de la imagen para que no se deforme */
+.cuerpo-imagen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cuerpo-imagen figure {
+    width: 100%;
+    text-align: center;
+}
+
+.cuerpo-imagen img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #555555;
+}
+
+.cuerpo-imagen figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #d4d4d4;
+    font-style: italic;
+}
+
+/* Estilos de la tabla de 5 columnas */
+.tabla-carnaval {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.tabla-carnaval caption {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.tabla-carnaval th,
+.tabla-carnaval td {
+    border: 1px solid #666666;
+    padding: 8px 4px;
+    text-align: center;
+}
+
+/* Cabecera de los días de la semana en fondo azul y letra blanca */
+.tabla-carnaval thead th {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* Celdas normales de datos en negro con letra blanca */
+.tabla-carnaval tbody td {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Primera columna de datos destacada en amarillo */
+.tabla-carnaval tbody tr:not(.fila-combinada) td:first-child {
+    background-color: #fde047;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* Cuarta fila combinada con fondo amarillo, centrada y letra en rojo */
+.tabla-carnaval .fila-combinada td {
+    background-color: #fde047;
+    color: #dc2626;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 6px;
+}
+
+/* Pie de página fijo abajo con degradado lineal de color */
+.pie-fijo {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 20px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    background: linear-gradient(90deg, #1e3a8a 0%, #9d174d 50%, #d97706 100%);
+}
+
+/* Diseño responsive para adaptar el menú y las 3 cajas a una columna en móviles */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+        padding-bottom: 62px;
+    }
+
+    .contenedor-general {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #333333;
+    }
+
+    .rejilla-cajas {
+        grid-template-columns: 1fr;
+    }
+}

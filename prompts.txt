@@ -1,0 +1,18 @@
+Enlace de la conversación : https://share.gemini.google/zZwzmxAFElzB
+
+PROMPTS UTILIZADOS (EN ORDEN):
+
+- Estoy haciendo una web en HTML5 y CSS3 y tengo que dejar el <header> fijo arriba y el <footer> fijo abajo con position: fixed. Explícame de forma teórica qué propiedades necesito usar para que no me tapen el contenido del centro y cómo funciona linear-gradient para ponerle un degradado al pie. No me pongas código ni ejemplos, solo explícame la lógica para hacerlo yo.
+
+- Tengo un menú lateral a la izquierda con varios enlaces y quiero que al pasar el ratón por encima (:hover) salga un borde con forma de óvalo, pero con colores distintos entre los primeros enlaces y el último. Explícame qué propiedades CSS se usan para dar forma ovalada y cómo diferenciar el estilo del último enlace usando clases, sin escribirme el código.
+
+- Quiero colocar 3 cajas alineadas en horizontal en el centro de la pantalla usando CSS Grid y que en pantallas de móvil pasen a verse en una sola columna. Explícame cómo se configuran las columnas en Grid y cómo funciona una regla @media para cambiar la distribución en móvil, pero sin darme ejemplos de código.
+
+- En una tabla HTML de 5 columnas, explícame cómo funciona el atributo colspan para unir toda la cuarta fila en una sola celda centrada y qué selectores CSS puedo usar para darle color solo a la primera columna de datos sin que afecte a esa fila combinada. Solo la explicación teórica, sin código.
+
+- Tengo el CSS dentro de una carpeta css/ y la foto dentro de img/. Explícame cómo funcionan las rutas relativas para enlazar ambos archivos sin que fallen al subirlos a GitHub Pages y qué propiedades CSS evitan que una imagen se deforme al centrarla. No me pongas código, solo explícame qué tengo que tener en cuenta.
+
+- Al poner bordes y rellenos (padding) a las cajas y al menú lateral, a veces se me descuadra el ancho total y aparece barra de desplazamiento horizontal. Explícame teóricamente cómo actúa box-sizing: border-box para evitar ese problema, sin ponerme ejemplos de código.
+
+- Ya he terminado de escribir mi código HTML y CSS siguiendo tus explicaciones. Como pide el enunciado, ¿puedes añadir comentarios claros en español encima de cada sección y regla clave explicando qué hace cada parte, sin cambiar mi código? (Aquí le pegas tu index.html y tu estilos.css para que te los devuelva comentados). Escrito de forma clara, que se entienda
+
