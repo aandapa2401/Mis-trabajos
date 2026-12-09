@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Hace que la web se adapte bien al ancho de cualquier pantalla -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnaval de Cádiz - Álvaro Andrades Aparicio</title>
+    <!-- Enlace relativo a nuestra hoja de estilos dentro de la carpeta css -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Cabecera fija arriba con mi nombre completo -->
+    <header class="cabecera-fija">
+        <h1>Examen AW — Álvaro Andrades Aparicio (Cabecera Fija)</h1>
+    </header>
+
+    <!-- Contenedor que agrupa el menú de la izquierda y las 3 cajas del centro -->
+    <div class="contenedor-general">
+
+        <!-- Menú lateral izquierdo con enlaces y efecto hover en óvalo -->
+        <nav class="menu-lateral" aria-label="Menú principal">
+            <h2>ENLACES con hover:</h2>
+            <ul>
+                <li><a href="carnaval.html">Carnaval Cádiz</a></li>
+                <li><a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a></li>
+                <li><a href="https://drive.google.com/drive/folders/1jhf91SSRtYvnhz6kfICtaRw8Cx8qDUsm?usp=drive_link" target="_blank" rel="noopener noreferrer">Enlace a mi Drive AW</a></li>
+                <!-- Último enlace en amarillo hacia la segunda página HTML -->
+                <li><a href="agrupaciones.html" class="enlace-amarillo">Agrupaciones (2ª web)</a></li>
+                <!-- Enlace para regresar al portafolio principal -->
+                <li><a href="index.html">← Volver al Portafolio</a></li>
+            </ul>
+        </nav>
+
+        <!-- Zona principal donde van las 3 cajas alineadas en horizontal -->
+        <main class="contenido-principal">
+            <section class="rejilla-cajas" aria-label="Contenido del Carnaval de Cádiz">
+
+                <!-- Caja 1: Texto sobre la historia y origen del Carnaval -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Caja a la Izquierda</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <h3>Origen e historia del Carnaval</h3>
+                        <p>
+                            El <strong>Carnaval de Cádiz</strong> es una de las fiestas más conocidas de España y está declarado de Interés Turístico Internacional. Su origen viene del siglo XVI, cuando Cádiz era uno de los puertos más importantes y recibía mucha influencia de comerciantes venecianos y genoveses.
+                        </p>
+                        <p>
+                            De esa mezcla nacieron las máscaras, el papelillo y la costumbre de cantar coplas con humor y crítica sobre todo lo que pasa en la ciudad y en el mundo.
+                        </p>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Historia y Tradición</p>
+                    </div>
+                </article>
+
+                <!-- Caja 2: Imagen centrada del Gran Teatro Falla -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Caja Centro</h2>
+                    </div>
+                    <div class="cuerpo-caja cuerpo-imagen">
+                        <figure>
+                            <!-- Ruta relativa a la carpeta img con su descripción alternativa -->
+                            <img src="img/Gran_Teatro_Falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+                            <figcaption>El Gran Teatro Falla, sede oficial del concurso de agrupaciones.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Gran Teatro Falla (Cádiz)</p>
+                    </div>
+                </article>
+
+                <!-- Caja 3: Tabla de 5 columnas con la 4ª fila combinada -->
+                <article class="caja">
+                    <div class="cabecera-caja">
+                        <h2>Tablas</h2>
+                    </div>
+                    <div class="cuerpo-caja">
+                        <table class="tabla-carnaval">
+                            <caption>Horarios de actuaciones (COAC)</caption>
+                            <!-- Primera fila con los días de la semana en azul y letra blanca -->
+                            <thead>
+                                <tr>
+                                    <th scope="col">Lun</th>
+                                    <th scope="col">Mar</th>
+                                    <th scope="col">Mié</th>
+                                    <th scope="col">Jue</th>
+                                    <th scope="col">Vie</th>
+                                </tr>
+                            </thead>
+                            <!-- Cuerpo de la tabla con la primera columna en amarillo y el resto en negro -->
+                            <tbody>
+                                <tr>
+                                    <td>Coros</td>
+                                    <td>Comp.</td>
+                                    <td>Chirig.</td>
+                                    <td>Cuart.</td>
+                                    <td>Final</td>
+                                </tr>
+                                <tr>
+                                    <td>20:00</td>
+                                    <td>20:30</td>
+                                    <td>20:30</td>
+                                    <td>21:00</td>
+                                    <td>22:00</td>
+                                </tr>
+                                <!-- Cuarta fila combinando las 5 columnas y con texto en rojo -->
+                                <tr class="fila-combinada">
+                                    <td colspan="5">Pie de tabla combinado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pie-caja">
+                        <p>Pie de la tabla</p>
+                    </div>
+                </article>
+
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Pie de página fijo abajo con degradado lineal de colores -->
+    <footer class="pie-fijo">
+        <p>PIE FIJO CON GRADIENTE LINEAL DE COLOR — Álvaro Andrades Aparicio</p>
+    </footer>
+
+</body>
+</html>
