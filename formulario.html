@@ -1,15 +1,19 @@
 <!DOCTYPE html>
+<!-- Indicamos que el documento es HTML5 y el idioma es español -->
 <html lang="es">
 <head>
+    <!-- Codificación UTF-8 para que salgan bien las tildes y la ñ -->
     <meta charset="UTF-8">
+    <!-- Hace que la web se vea bien en pantallas de móvil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de Alta - Álvaro Andrades Aparicio</title>
-    <!-- Enlace a la hoja de estilos externa ubicada en la carpeta css/ -->
+    <!-- Nombre que sale en la pestaña del navegador -->
+    <title>Formulario - Álvaro Andrades Aparicio</title>
+    <!-- Enlazamos la hoja de estilos externa que está dentro de la carpeta css -->
     <link rel="stylesheet" href="css/formulario.css">
 </head>
 <body>
 
-    <!-- Cabecera principal con botón de vuelta al portafolio -->
+    <!-- Cabecera superior con el título de la página y el botón para volver al inicio -->
     <header class="cabecera-web">
         <div>
             <h1>Formulario</h1>
@@ -20,64 +24,64 @@
         </nav>
     </header>
 
-    <!-- Contenedor del formulario -->
+    <!-- Caja blanca principal que contiene todo el formulario -->
     <main class="contenedor-formulario">
         <div class="intro-formulario">
             <h2>Solicitud de Alta y Registro de Alumno</h2>
-            <p>Rellena los datos del formulario. Los campos marcados con <span class="marca-obligatorio">*</span> son obligatorios y se validan automáticamente.</p>
+            <p>Rellena los datos del formulario. Los campos marcados con <span class="marca-obligatorio">*</span> son obligatorios.</p>
         </div>
 
-        <!-- Formulario con method="post" y enctype="multipart/form-data" para permitir subir archivos -->
+        <!-- Usamos method="post" y enctype="multipart/form-data" porque incluimos un campo para subir archivos -->
         <form id="formulario-alta" action="#" method="post" enctype="multipart/form-data">
 
-            <!-- BLOQUE 1: Datos personales y de acceso -->
+            <!-- Primer bloque: datos personales y contraseña -->
             <fieldset class="grupo-fieldset">
                 <legend>1. Datos Personales y de Acceso</legend>
 
                 <div class="rejilla-campos">
-                    <!-- Campo de texto obligatorio -->
+                    <!-- Campo de texto normal; el atributo for del label coincide con el id del input -->
                     <div class="campo">
                         <label for="nombre">Nombre y apellidos <span class="marca-obligatorio">*</span></label>
                         <input type="text" id="nombre" name="nombre" minlength="3" placeholder="Ej. Álvaro Andrades Aparicio" autocomplete="name" required>
                     </div>
 
-                    <!-- Campo DNI con expresión regular (pattern) de 8 números y 1 letra -->
+                    <!-- Campo DNI validado con pattern para que obligue a poner 8 números y 1 letra -->
                     <div class="campo">
                         <label for="dni">DNI / NIE <span class="marca-obligatorio">*</span></label>
                         <input type="text" id="dni" name="dni" maxlength="9" pattern="[0-9]{8}[A-Za-z]" title="Debe contener 8 números seguidos de una letra" placeholder="12345678A" required>
                     </div>
 
-                    <!-- Campo correo electrónico -->
+                    <!-- type="email" comprueba automáticamente que lleve arroba y dominio -->
                     <div class="campo">
                         <label for="email">Correo electrónico <span class="marca-obligatorio">*</span></label>
                         <input type="email" id="email" name="email" placeholder="alumno@ejemplo.es" autocomplete="email" required>
                     </div>
 
-                    <!-- Campo teléfono -->
+                    <!-- Campo de teléfono limitado a 9 números -->
                     <div class="campo">
                         <label for="telefono">Teléfono de contacto <span class="marca-obligatorio">*</span></label>
                         <input type="tel" id="telefono" name="telefono" maxlength="9" pattern="[0-9]{9}" title="Introduce 9 dígitos sin espacios" placeholder="600123456" autocomplete="tel" required>
                     </div>
 
-                    <!-- Campo URL -->
+                    <!-- Campo para dirección web (exige empezar por http:// o https://) -->
                     <div class="campo">
                         <label for="web">Perfil GitHub o Portafolio Web</label>
                         <input type="url" id="web" name="web" placeholder="https://github.com/usuario">
                     </div>
 
-                    <!-- Campo contraseña con longitud mínima -->
+                    <!-- Campo de contraseña que oculta los caracteres y pide mínimo 8 letras o números -->
                     <div class="campo">
                         <label for="clave">Contraseña de acceso <span class="marca-obligatorio">*</span></label>
                         <input type="password" id="clave" name="clave" minlength="8" placeholder="Mínimo 8 caracteres" required>
                     </div>
 
-                    <!-- Campo fecha -->
+                    <!-- Selector de fecha del navegador -->
                     <div class="campo">
                         <label for="fecha-nac">Fecha de nacimiento <span class="marca-obligatorio">*</span></label>
                         <input type="date" id="fecha-nac" name="fecha_nacimiento" max="2010-12-31" required>
                     </div>
 
-                    <!-- Campo hora -->
+                    <!-- Selector de hora -->
                     <div class="campo">
                         <label for="hora-tutoria">Hora preferida de tutoría</label>
                         <input type="time" id="hora-tutoria" name="hora_tutoria" value="10:30">
@@ -85,12 +89,12 @@
                 </div>
             </fieldset>
 
-            <!-- BLOQUE 2: Perfil académico y preferencias -->
+            <!-- Segundo bloque: estudios y preferencias -->
             <fieldset class="grupo-fieldset">
                 <legend>2. Perfil Académico y Preferencias</legend>
 
                 <div class="rejilla-campos">
-                    <!-- Lista desplegable (select) -->
+                    <!-- Lista desplegable agrupada por Grado Medio y Grado Superior -->
                     <div class="campo">
                         <label for="ciclo">Ciclo formativo actual <span class="marca-obligatorio">*</span></label>
                         <select id="ciclo" name="ciclo" required>
@@ -107,13 +111,13 @@
                         </select>
                     </div>
 
-                    <!-- Campo numérico con min, max y step -->
+                    <!-- Campo numérico con valor mínimo 0, máximo 10 y saltos de 0.1 -->
                     <div class="campo">
                         <label for="nota">Nota media del curso anterior (0 a 10)</label>
                         <input type="number" id="nota" name="nota_media" min="0" max="10" step="0.1" value="8.0">
                     </div>
 
-                    <!-- Control deslizante (range) -->
+                    <!-- Control deslizante (range) del 1 al 10 -->
                     <div class="campo">
                         <label for="nivel-html">Nivel en HTML5 y CSS3 (1 a 10)</label>
                         <input type="range" id="nivel-html" name="nivel_html" min="1" max="10" value="8">
@@ -124,13 +128,13 @@
                         </div>
                     </div>
 
-                    <!-- Selector de color -->
+                    <!-- Paleta para elegir un color -->
                     <div class="campo">
                         <label for="color-perfil">Color identificativo del carnet</label>
                         <input type="color" id="color-perfil" name="color_perfil" value="#2563eb">
                     </div>
 
-                    <!-- Grupo de botones de opción única (radio) con mismo name e id distintos -->
+                    <!-- Botones de opción única (radio): llevan el mismo name para que solo se pueda elegir uno -->
                     <div class="campo campo-completo">
                         <span class="titulo-opciones">Turno de asistencia preferido:</span>
                         <div class="grupo-opciones">
@@ -149,7 +153,7 @@
                         </div>
                     </div>
 
-                    <!-- Grupo de casillas de verificación múltiple (checkbox) con id únicos -->
+                    <!-- Casillas de verificación (checkbox): permiten marcar varias a la vez y cada una tiene su id único -->
                     <div class="campo campo-completo">
                         <span class="titulo-opciones">Áreas tecnológicas de interés (puedes marcar varias):</span>
                         <div class="grupo-opciones">
@@ -174,19 +178,19 @@
                 </div>
             </fieldset>
 
-            <!-- BLOQUE 3: Documentación y comentarios -->
+            <!-- Tercer bloque: subir documento y escribir comentarios -->
             <fieldset class="grupo-fieldset">
                 <legend>3. Documentación Adjunta y Observaciones</legend>
 
                 <div class="rejilla-campos">
-                    <!-- Subida de archivo -->
+                    <!-- Campo para adjuntar archivos filtrando las extensiones permitidas -->
                     <div class="campo campo-completo">
                         <label for="archivo">Adjuntar documento o práctica (PDF, ZIP o imagen)</label>
                         <input type="file" id="archivo" name="archivo" accept=".pdf,.zip,.jpg,.png">
                         <span class="ayuda-campo">Formatos admitidos: .pdf, .zip, .jpg, .png</span>
                     </div>
 
-                    <!-- Área de texto multilínea (textarea) -->
+                    <!-- Área de texto grande para escribir varias líneas -->
                     <div class="campo campo-completo">
                         <label for="comentarios">Comentarios o observaciones adicionales</label>
                         <textarea id="comentarios" name="comentarios" rows="4" maxlength="500" placeholder="Escribe aquí cualquier consulta o detalle adicional..."></textarea>
@@ -194,13 +198,13 @@
                 </div>
             </fieldset>
 
-            <!-- Casilla obligatoria de consentimiento (RGPD) -->
+            <!-- Casilla obligatoria de protección de datos antes de enviar -->
             <div class="aceptacion-rgpd">
                 <input type="checkbox" id="rgpd" name="rgpd" required>
                 <label for="rgpd">He leído y acepto la política de privacidad y el tratamiento de mis datos académicos <span class="marca-obligatorio">*</span></label>
             </div>
 
-            <!-- Botones de envío y borrado -->
+            <!-- Botón reset para borrar los campos y botón submit para enviar el formulario -->
             <div class="acciones-formulario">
                 <button type="reset" class="btn-limpiar">Limpiar datos</button>
                 <button type="submit" class="btn-enviar">Enviar formulario</button>
@@ -209,7 +213,7 @@
         </form>
     </main>
 
-    <!-- Pie de página -->
+    <!-- Pie de página inferior -->
     <footer class="pie-formulario">
         <p>Álvaro Andrades Aparicio · Módulo de Aplicaciones Web (2.º SMR) · IES Rafael Alberti</p>
     </footer>
