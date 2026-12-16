@@ -1,25 +1,18 @@
-/* ==========================================================================
-   VARIABLES DE DISEÑO Y PALETA DE COLORES (Capítulo 10 y 17 del manual)
-   ========================================================================== */
+/* Guardamos los colores principales aquí arriba para reutilizarlos fácil en toda la hoja */
 :root {
-    --fondo-pagina: #0f172a;
     --fondo-gradiente: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
     --fondo-tarjeta: #ffffff;
     --fondo-bloque: #f8fafc;
     --color-primario: #2563eb;
     --color-primario-oscuro: #1d4ed8;
-    --color-acento: #06b6d4;
     --texto-principal: #0f172a;
     --texto-secundario: #475569;
     --borde-suave: #cbd5e1;
     --color-error: #dc2626;
     --color-exito: #16a34a;
-    --radio-borde: 10px;
 }
 
-/* ==========================================================================
-   REINICIO Y MODELO DE CAJA
-   ========================================================================== */
+/* Quitamos los márgenes que trae el navegador por defecto y usamos border-box para que los tamaños no se descuadren */
 *,
 *::before,
 *::after {
@@ -28,6 +21,7 @@
     padding: 0;
 }
 
+/* Estilo general de la página con letra legible y el fondo oscuro degradado */
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.6;
@@ -37,9 +31,7 @@ body {
     padding: 24px 16px 40px;
 }
 
-/* ==========================================================================
-   CABECERA Y NAVEGACIÓN SUPERIOR
-   ========================================================================== */
+/* Cabecera de arriba donde va el título y el botón de volver al portafolio */
 .cabecera-web {
     max-width: 880px;
     margin: 0 auto 20px;
@@ -56,8 +48,9 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
+/* Título principal con degradado azul y rosa */
 .cabecera-web h1 {
-    font-size: 1.55rem;
+    font-size: 1.7rem;
     background: linear-gradient(90deg, #38bdf8, #f472b6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -68,6 +61,7 @@ body {
     color: #cbd5e1;
 }
 
+/* Botón para volver atrás al portafolio */
 .nav-volver a {
     display: inline-block;
     text-decoration: none;
@@ -81,14 +75,13 @@ body {
     transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
+/* Efecto al pasar el ratón por encima del botón de volver */
 .nav-volver a:hover {
     background: rgba(56, 189, 248, 0.25);
     transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   CONTENEDOR PRINCIPAL DEL FORMULARIO
-   ========================================================================== */
+/* Tarjeta blanca centrada donde va metido todo el formulario */
 .contenedor-formulario {
     max-width: 880px;
     margin: 0 auto;
@@ -98,6 +91,7 @@ body {
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
 }
 
+/* Texto de introducción antes de empezar a rellenar los datos */
 .intro-formulario {
     margin-bottom: 24px;
     padding-bottom: 14px;
@@ -115,14 +109,13 @@ body {
     font-size: 0.95rem;
 }
 
+/* Asterisco rojo para marcar los campos que son obligatorios */
 .marca-obligatorio {
     color: var(--color-error);
     font-weight: bold;
 }
 
-/* ==========================================================================
-   AGRUPACIONES CON FIELDSET Y LEGEND
-   ========================================================================== */
+/* Cada recuadro (fieldset) que agrupa preguntas del mismo tema */
 .grupo-fieldset {
     border: 1.5px solid var(--borde-suave);
     border-radius: 12px;
@@ -131,6 +124,7 @@ body {
     margin-bottom: 24px;
 }
 
+/* Etiqueta azul que hace de título en cada bloque */
 .grupo-fieldset legend {
     background-color: var(--color-primario);
     color: #ffffff;
@@ -138,21 +132,22 @@ body {
     font-size: 0.95rem;
     padding: 6px 14px;
     border-radius: 999px;
-    letter-spacing: 0.3px;
 }
 
-/* Rejilla de dos columnas para organizar los campos en escritorio */
+/* Colocamos los campos en dos columnas iguales usando CSS Grid */
 .rejilla-campos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
 
+/* Cada campo individual lleva su etiqueta arriba y la casilla abajo */
 .campo {
     display: flex;
     flex-direction: column;
 }
 
+/* Clase para que un campo ocupe las dos columnas enteras de ancho */
 .campo-completo {
     grid-column: 1 / -1;
 }
@@ -165,9 +160,7 @@ body {
     margin-bottom: 6px;
 }
 
-/* ==========================================================================
-   CONTROLES DE ENTRADA (input, select, textarea) Y VALIDACIÓN HTML5
-   ========================================================================== */
+/* Diseño común para todas las cajas de texto, desplegables y áreas de comentario */
 .campo input[type="text"],
 .campo input[type="email"],
 .campo input[type="tel"],
@@ -189,6 +182,7 @@ body {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Ajuste para el selector de color */
 .campo input[type="color"] {
     width: 100%;
     height: 42px;
@@ -199,6 +193,7 @@ body {
     cursor: pointer;
 }
 
+/* Barra deslizante del nivel de HTML y CSS */
 .campo input[type="range"] {
     width: 100%;
     accent-color: var(--color-primario);
@@ -206,6 +201,7 @@ body {
     margin-top: 6px;
 }
 
+/* Números de referencia debajo de la barra deslizante */
 .etiquetas-rango {
     display: flex;
     justify-content: space-between;
@@ -214,6 +210,7 @@ body {
     margin-top: 4px;
 }
 
+/* Recuadro con borde discontinuo para subir archivos */
 .campo input[type="file"] {
     padding: 8px;
     background-color: #ffffff;
@@ -223,19 +220,20 @@ body {
     cursor: pointer;
 }
 
+/* Texto pequeño de ayuda debajo de algunos campos */
 .ayuda-campo {
     font-size: 0.78rem;
     color: var(--texto-secundario);
     margin-top: 4px;
 }
 
-/* Foco accesible con teclado (:focus-visible) */
+/* Marca en azul el campo activo cuando nos movemos con el teclado (Tab) */
 :is(input, select, textarea, button):focus-visible {
     outline: 3px solid rgba(37, 99, 235, 0.35);
     border-color: var(--color-primario);
 }
 
-/* Borde rojo automático cuando el usuario escribe un dato inválido */
+/* Si el usuario escribe un dato con formato incorrecto, se pone el borde rojo */
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
@@ -243,14 +241,12 @@ textarea:user-invalid {
     background-color: #fef2f2;
 }
 
-/* Borde verde cuando un campo obligatorio es válido tras interactuar */
+/* Si el campo obligatorio está bien relleno, se marca el borde en verde */
 input:required:user-valid {
     border-color: var(--color-exito);
 }
 
-/* ==========================================================================
-   CASILLAS DE VERIFICACIÓN (checkbox) Y BOTONES DE OPCIÓN (radio)
-   ========================================================================== */
+/* Contenedor flexible para colocar las opciones de radio y checkbox en fila */
 .grupo-opciones {
     display: flex;
     flex-wrap: wrap;
@@ -258,6 +254,7 @@ input:required:user-valid {
     margin-top: 4px;
 }
 
+/* Estilo de cada cajita de opción para que sea cómoda de pulsar */
 .opcion-item {
     display: inline-flex;
     align-items: center;
@@ -286,6 +283,7 @@ input:required:user-valid {
     cursor: pointer;
 }
 
+/* Recuadro azul suave para aceptar la política de privacidad */
 .aceptacion-rgpd {
     display: flex;
     align-items: flex-start;
@@ -306,9 +304,7 @@ input:required:user-valid {
     cursor: pointer;
 }
 
-/* ==========================================================================
-   BOTONES DE ENVÍO Y LIMPIEZA DEL FORMULARIO
-   ========================================================================== */
+/* Zona inferior donde van los botones de limpiar y enviar */
 .acciones-formulario {
     display: flex;
     flex-wrap: wrap;
@@ -316,6 +312,7 @@ input:required:user-valid {
     justify-content: flex-end;
 }
 
+/* Botón principal de enviar */
 .btn-enviar {
     background-color: var(--color-primario);
     color: #ffffff;
@@ -333,6 +330,7 @@ input:required:user-valid {
     transform: translateY(-2px);
 }
 
+/* Botón gris para vaciar todo el formulario */
 .btn-limpiar {
     background-color: #e2e8f0;
     color: #1e293b;
@@ -349,9 +347,7 @@ input:required:user-valid {
     background-color: #cbd5e1;
 }
 
-/* ==========================================================================
-   PIE DE PÁGINA
-   ========================================================================== */
+/* Pie de página de abajo */
 .pie-formulario {
     max-width: 880px;
     margin: 20px auto 0;
@@ -360,9 +356,7 @@ input:required:user-valid {
     font-size: 0.85rem;
 }
 
-/* ==========================================================================
-   ADAPTACIÓN RESPONSIVE PARA MÓVILES (@media)
-   ========================================================================== */
+/* En pantallas de móvil (menos de 680px) pasamos los campos a una sola columna */
 @media (max-width: 680px) {
     .contenedor-formulario {
         padding: 20px 16px;
