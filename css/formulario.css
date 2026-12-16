@@ -1,0 +1,383 @@
+/* ==========================================================================
+   VARIABLES DE DISEÑO Y PALETA DE COLORES (Capítulo 10 y 17 del manual)
+   ========================================================================== */
+:root {
+    --fondo-pagina: #0f172a;
+    --fondo-gradiente: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    --fondo-tarjeta: #ffffff;
+    --fondo-bloque: #f8fafc;
+    --color-primario: #2563eb;
+    --color-primario-oscuro: #1d4ed8;
+    --color-acento: #06b6d4;
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --borde-suave: #cbd5e1;
+    --color-error: #dc2626;
+    --color-exito: #16a34a;
+    --radio-borde: 10px;
+}
+
+/* ==========================================================================
+   REINICIO Y MODELO DE CAJA
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    background: var(--fondo-gradiente);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+}
+
+/* ==========================================================================
+   CABECERA Y NAVEGACIÓN SUPERIOR
+   ========================================================================== */
+.cabecera-web {
+    max-width: 880px;
+    margin: 0 auto 20px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    border-radius: 14px;
+    padding: 22px 26px;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.cabecera-web h1 {
+    font-size: 1.55rem;
+    background: linear-gradient(90deg, #38bdf8, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cabecera-web p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+.nav-volver a {
+    display: inline-block;
+    text-decoration: none;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1.5px solid #38bdf8;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-volver a:hover {
+    background: rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL DEL FORMULARIO
+   ========================================================================== */
+.contenedor-formulario {
+    max-width: 880px;
+    margin: 0 auto;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.intro-formulario {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.intro-formulario h2 {
+    font-size: 1.35rem;
+    color: var(--texto-principal);
+    margin-bottom: 6px;
+}
+
+.intro-formulario p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+.marca-obligatorio {
+    color: var(--color-error);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   AGRUPACIONES CON FIELDSET Y LEGEND
+   ========================================================================== */
+.grupo-fieldset {
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    background-color: var(--fondo-bloque);
+    padding: 22px 20px;
+    margin-bottom: 24px;
+}
+
+.grupo-fieldset legend {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+}
+
+/* Rejilla de dos columnas para organizar los campos en escritorio */
+.rejilla-campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label,
+.titulo-opciones {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--texto-principal);
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   CONTROLES DE ENTRADA (input, select, textarea) Y VALIDACIÓN HTML5
+   ========================================================================== */
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"],
+.campo input[type="url"],
+.campo input[type="password"],
+.campo input[type="number"],
+.campo input[type="date"],
+.campo input[type="time"],
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--texto-principal);
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input[type="color"] {
+    width: 100%;
+    height: 42px;
+    padding: 3px;
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.campo input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.etiquetas-rango {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+}
+
+.campo input[type="file"] {
+    padding: 8px;
+    background-color: #ffffff;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.ayuda-campo {
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+}
+
+/* Foco accesible con teclado (:focus-visible) */
+:is(input, select, textarea, button):focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    border-color: var(--color-primario);
+}
+
+/* Borde rojo automático cuando el usuario escribe un dato inválido */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: var(--color-error);
+    background-color: #fef2f2;
+}
+
+/* Borde verde cuando un campo obligatorio es válido tras interactuar */
+input:required:user-valid {
+    border-color: var(--color-exito);
+}
+
+/* ==========================================================================
+   CASILLAS DE VERIFICACIÓN (checkbox) Y BOTONES DE OPCIÓN (radio)
+   ========================================================================== */
+.grupo-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 4px;
+}
+
+.opcion-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--texto-principal);
+    cursor: pointer;
+    background-color: #ffffff;
+    padding: 8px 12px;
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcion-item:hover {
+    border-color: var(--color-primario);
+    background-color: #eff6ff;
+}
+
+.opcion-item input[type="radio"],
+.opcion-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+.aceptacion-rgpd {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.aceptacion-rgpd input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   BOTONES DE ENVÍO Y LIMPIEZA DEL FORMULARIO
+   ========================================================================== */
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: flex-end;
+}
+
+.btn-enviar {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-enviar:hover {
+    background-color: var(--color-primario-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-limpiar {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.btn-limpiar:hover {
+    background-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA
+   ========================================================================== */
+.pie-formulario {
+    max-width: 880px;
+    margin: 20px auto 0;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN RESPONSIVE PARA MÓVILES (@media)
+   ========================================================================== */
+@media (max-width: 680px) {
+    .contenedor-formulario {
+        padding: 20px 16px;
+    }
+
+    .rejilla-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-formulario {
+        flex-direction: column;
+    }
+
+    .btn-enviar,
+    .btn-limpiar {
+        width: 100%;
+    }
+}
