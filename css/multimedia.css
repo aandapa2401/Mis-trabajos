@@ -1,15 +1,20 @@
-/* Colores principales guardados aquí arriba para usarlos fácil en toda la página */
+/* Colores de la web guardados aquí para poder cambiarlos fácil si hace falta */
 :root {
-    --fondo-gradiente: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
-    --fondo-tarjeta: #ffffff;
-    --fondo-suave: #f8fafc;
-    --color-primario: #2563eb;
-    --texto-oscuro: #0f172a;
-    --texto-gris: #475569;
-    --borde-suave: #cbd5e1;
+    --fondo-base: #0b1120;
+    --fondo-tarjeta: #111827;
+    --fondo-panel: #0f172a;
+    --fondo-chip: #1e293b;
+    --borde-suave: rgba(148, 163, 184, 0.18);
+    --borde-activo: rgba(56, 189, 248, 0.55);
+    --acento-azul: #38bdf8;
+    --acento-indigo: #6366f1;
+    --acento-verde: #34d399;
+    --texto-principal: #f1f5f9;
+    --texto-secundario: #cbd5e1;
+    --texto-apagado: #94a3b8;
 }
 
-/* Quitamos los márgenes que trae el navegador y usamos border-box para que los tamaños no se descuadren */
+/* Quitamos márgenes por defecto del navegador y controlamos mejor el tamaño de las cajas */
 *,
 *::before,
 *::after {
@@ -18,190 +23,196 @@
     padding: 0;
 }
 
-/* Estilo base del cuerpo de la web */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fondo oscuro con una cuadrícula muy suave tipo plano técnico */
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.6;
-    background: var(--fondo-gradiente);
-    color: var(--texto-oscuro);
+    color: var(--texto-principal);
+    background-color: var(--fondo-base);
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(99, 102, 241, 0.12), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 38px 38px, 38px 38px;
     min-height: 100vh;
-    padding: 24px 16px 40px;
+    padding: 24px 18px 48px;
 }
 
-/* Barra superior con el título de la práctica y el botón de volver al portafolio */
-.cabecera-web {
-    max-width: 920px;
-    margin: 0 auto 22px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    border-radius: 14px;
-    padding: 22px 26px;
-    color: #ffffff;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-}
-
-/* Título con degradado azul y rosa a juego con el portafolio */
-.cabecera-web h1 {
-    font-size: 1.65rem;
-    background: linear-gradient(90deg, #38bdf8, #f472b6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.cabecera-web p {
-    font-size: 0.92rem;
-    color: #cbd5e1;
-}
-
-/* Botón para volver atrás */
-.nav-volver a {
-    display: inline-block;
-    text-decoration: none;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1.5px solid #38bdf8;
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.nav-volver a:hover {
-    background: rgba(56, 189, 248, 0.25);
-    transform: translateY(-2px);
-}
-
-/* Contenedor principal que agrupa las secciones una debajo de otra */
-.contenedor-multimedia {
-    max-width: 920px;
+/* Contenedor general centrado y con ancho cómodo para que no quede vacío en pantallas grandes */
+.envoltura {
+    max-width: 1120px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
-/* Cada bloque blanco de la página */
-.bloque-multimedia {
-    background-color: var(--fondo-tarjeta);
+/* Cabecera superior con título, accesos rápidos y botón de volver */
+.cabecera-web {
+    background: rgba(17, 24, 39, 0.92);
+    border: 1px solid var(--borde-activo);
     border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
-}
-
-.bloque-multimedia h2 {
-    font-size: 1.3rem;
-    color: var(--texto-oscuro);
-    margin-bottom: 6px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #e2e8f0;
-}
-
-.descripcion-bloque {
-    color: var(--texto-gris);
-    font-size: 0.95rem;
-    margin-bottom: 18px;
-}
-
-/* Pista horizontal del carrusel: se puede deslizar con el dedo, el ratón o la barra inferior */
-.carrusel-pista {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    gap: 16px;
-    padding-bottom: 12px;
-}
-
-/* Hacemos más visible la barra horizontal para pasar las diapositivas en PC */
-.carrusel-pista::-webkit-scrollbar {
-    height: 10px;
-}
-
-.carrusel-pista::-webkit-scrollbar-track {
-    background: #e2e8f0;
-    border-radius: 999px;
-}
-
-.carrusel-pista::-webkit-scrollbar-thumb {
-    background: var(--color-primario);
-    border-radius: 999px;
-}
-
-/* Cada diapositiva ocupa todo el ancho del bloque y se encaja al dejar de deslizar */
-.diapositiva {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    background-color: var(--fondo-suave);
-    border: 1.5px solid var(--borde-suave);
-    border-radius: 12px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* object-fit: contain evita que se recorten los textos o las etiquetas de los esquemas */
-.diapositiva img {
-    max-width: 100%;
-    max-height: 410px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 10px;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
-}
-
-.diapositiva figcaption {
-    margin-top: 12px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--texto-oscuro);
-    text-align: center;
-}
-
-/* Botones de abajo para saltar directo a cualquier foto o al vídeo */
-.controles-carrusel {
+    padding: 26px 30px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 16px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
 }
 
-.controles-carrusel a {
-    text-decoration: none;
-    background-color: #eff6ff;
-    color: var(--color-primario);
-    border: 1.5px solid #bfdbfe;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.86rem;
+.cabecera-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Etiqueta pequeña encima del título */
+.etiqueta-modulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    font-size: 0.78rem;
     font-weight: 700;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--acento-azul);
+    background-color: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
 }
 
-.controles-carrusel a:hover {
-    background-color: var(--color-primario);
+/* Puntito verde decorativo que recuerda a un LED de encendido */
+.led-estado {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--acento-verde);
+    box-shadow: 0 0 8px var(--acento-verde);
+}
+
+.cabecera-web h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cabecera-web p {
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+}
+
+/* Botones de salto rápido y enlace para volver al portafolio */
+.cabecera-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-secciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-secciones a {
+    text-decoration: none;
+    color: var(--texto-secundario);
+    background-color: var(--fondo-chip);
+    border: 1px solid var(--borde-suave);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-secciones a:hover {
     color: #ffffff;
-    border-color: var(--color-primario);
+    border-color: var(--acento-azul);
 }
 
-/* Mantiene el vídeo en formato 16:9 en cualquier pantalla sin deformarse */
+.btn-volver {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--acento-azul);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1.5px solid var(--acento-azul);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-volver:hover {
+    background: rgba(56, 189, 248, 0.24);
+    transform: translateY(-2px);
+}
+
+/* Tarjeta común para cada sección principal */
+.tarjeta-seccion {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cabecera-seccion {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.badge-seccion {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--acento-azul);
+    margin-bottom: 4px;
+}
+
+.tarjeta-seccion h2 {
+    font-size: 1.4rem;
+    color: var(--texto-principal);
+    margin-bottom: 6px;
+}
+
+.descripcion-seccion {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    max-width: 78ch;
+}
+
+/* ---------- SECCIÓN 1: VÍDEO + FICHA DE COMPONENTES ---------- */
+.layout-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
 .marco-video {
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 12px;
-    border: 2px solid var(--borde-suave);
+    border: 1px solid var(--borde-activo);
     background-color: #000000;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 .marco-video iframe {
@@ -211,65 +222,437 @@ body {
     display: block;
 }
 
-/* Ajuste para que el vídeo dentro del carrusel no quede gigante en pantallas anchas */
-.video-carrusel {
-    width: 100%;
-    max-width: 680px;
-}
-
-/* Pequeño enlace de apoyo debajo del vídeo por si alguien quiere abrirlo directo en YouTube */
-.enlace-alternativo {
+.enlace-youtube {
     margin-top: 10px;
     font-size: 0.86rem;
-    color: var(--texto-gris);
+    color: var(--texto-apagado);
 }
 
-.enlace-alternativo a {
-    color: var(--color-primario);
+.enlace-youtube a {
+    color: var(--acento-azul);
     font-weight: 600;
     text-decoration: none;
 }
 
-.enlace-alternativo a:hover {
+.enlace-youtube a:hover {
     text-decoration: underline;
 }
 
-/* Caja donde va el reproductor de audio */
-.caja-audio {
-    background-color: var(--fondo-suave);
-    border: 1.5px solid var(--borde-suave);
+/* Ficha lateral con los componentes reales que aparecen en el vídeo */
+.ficha-componentes {
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--borde-suave);
     border-radius: 12px;
-    padding: 20px;
+    padding: 18px 20px;
+}
+
+.ficha-componentes h3 {
+    font-size: 0.98rem;
+    color: var(--acento-azul);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.lista-specs {
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.caja-audio audio {
-    width: 100%;
-}
-
-.resumen-audio {
+.lista-specs li {
+    display: flex;
+    flex-direction: column;
     font-size: 0.88rem;
-    color: var(--texto-gris);
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
 }
 
-/* Pie de página inferior */
-.pie-multimedia {
-    max-width: 920px;
-    margin: 22px auto 0;
+.lista-specs li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.spec-nombre {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--texto-apagado);
+    font-weight: 700;
+}
+
+.spec-valor {
+    color: var(--texto-principal);
+    font-weight: 500;
+}
+
+/* ---------- SECCIÓN 2: PÓDCAST / AUDIO ---------- */
+.panel-podcast {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.9));
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+}
+
+/* Portada cuadrada decorativa del episodio */
+.portada-podcast {
+    width: 120px;
+    height: 120px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.25);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.portada-podcast span.icono-micro {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.contenido-podcast {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.titulo-episodio {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+.contenido-podcast audio {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+}
+
+/* Etiquetas con los temas que se hablan en el episodio */
+.temas-podcast {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-tema {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    background-color: var(--fondo-chip);
+    border: 1px solid var(--borde-suave);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ---------- SECCIÓN 3: GALERÍA ---------- */
+.barra-progreso {
+    width: 100%;
+    height: 5px;
+    background-color: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+/* Se va rellenando cada 6 segundos para mostrar cuándo toca la siguiente foto */
+.barra-progreso-relleno {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 0.1s linear;
+}
+
+.carrusel-visor {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--fondo-panel);
+    outline: none;
+}
+
+.carrusel-visor:focus-visible {
+    border-color: var(--acento-azul);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+/* Fila flexible que movemos hacia los lados con transform en JavaScript */
+.carrusel-pista {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+}
+
+.diapositiva {
+    min-width: 100%;
+    flex-shrink: 0;
+    padding: 20px 64px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* object-fit: contain hace que los esquemas y fotos se vean enteros sin recortar texto */
+.diapositiva img {
+    max-width: 100%;
+    height: 430px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #090e1a;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.diapositiva figcaption {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
     text-align: center;
-    color: #cbd5e1;
-    font-size: 0.85rem;
+    max-width: 68ch;
 }
 
-/* En móvil reducimos un poco el relleno y la altura máxima de las imágenes */
-@media (max-width: 640px) {
-    .bloque-multimedia {
+/* Flechas flotantes a izquierda y derecha para pasar las fotos */
+.flecha-carrusel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--borde-activo);
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.flecha-carrusel:hover {
+    background-color: var(--acento-azul);
+    color: #0b1120;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.flecha-izq {
+    left: 12px;
+}
+
+.flecha-der {
+    right: 12px;
+}
+
+/* Barra inferior de controles: contador, botón de pausa y botones de las 5 fotos */
+.barra-controles-galeria {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.estado-galeria {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contador-slide {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    background-color: var(--fondo-chip);
+    border: 1px solid var(--borde-suave);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.btn-pausa {
+    background-color: var(--fondo-chip);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-pausa:hover {
+    border-color: var(--acento-azul);
+    background-color: rgba(56, 189, 248, 0.14);
+}
+
+.selector-slides {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.boton-slide {
+    background-color: var(--fondo-panel);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borde-suave);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-slide:hover {
+    color: #ffffff;
+    border-color: var(--acento-azul);
+}
+
+.boton-slide.activo {
+    background-color: var(--acento-azul);
+    color: #0b1120;
+    border-color: var(--acento-azul);
+    font-weight: 700;
+}
+
+/* ---------- BLOQUE FINAL: CLAVES DE MANTENIMIENTO ---------- */
+.rejilla-claves {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-clave {
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta-clave:hover {
+    border-color: var(--borde-activo);
+    transform: translateY(-2px);
+}
+
+.tarjeta-clave .icono-clave {
+    font-size: 1.5rem;
+}
+
+.tarjeta-clave h3 {
+    font-size: 0.96rem;
+    color: var(--texto-principal);
+}
+
+.tarjeta-clave p {
+    font-size: 0.84rem;
+    color: var(--texto-apagado);
+    line-height: 1.5;
+}
+
+/* Pie de página */
+.pie-multimedia {
+    text-align: center;
+    color: var(--texto-apagado);
+    font-size: 0.86rem;
+    padding-top: 8px;
+}
+
+/* ---------- ADAPTACIÓN A TABLET Y MÓVIL ---------- */
+@media (max-width: 960px) {
+    .layout-video {
+        grid-template-columns: 1fr;
+    }
+
+    .rejilla-claves {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 14px 12px 36px;
+    }
+
+    .cabecera-web,
+    .tarjeta-seccion {
         padding: 20px 16px;
     }
 
+    .cabecera-web h1 {
+        font-size: 1.55rem;
+    }
+
+    .panel-podcast {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .temas-podcast {
+        justify-content: center;
+    }
+
+    .diapositiva {
+        padding: 14px 12px;
+    }
+
     .diapositiva img {
-        max-height: 290px;
+        height: 260px;
+    }
+
+    .flecha-carrusel {
+        width: 36px;
+        height: 36px;
+        font-size: 1.35rem;
+    }
+
+    .flecha-izq {
+        left: 6px;
+    }
+
+    .flecha-der {
+        right: 6px;
+    }
+
+    .barra-controles-galeria {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .estado-galeria {
+        justify-content: space-between;
+    }
+
+    .selector-slides {
+        justify-content: center;
+    }
+
+    .rejilla-claves {
+        grid-template-columns: 1fr;
     }
 }
