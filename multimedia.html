@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 en español -->
+<html lang="es">
+<head>
+    <!-- UTF-8 para que salgan bien las tildes y la ñ -->
+    <meta charset="UTF-8">
+    <!-- Ajusta la página al tamaño de pantallas de móvil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña del navegador -->
+    <title>Montaje y Mantenimiento - Multimedia</title>
+    <!-- Enlazamos la hoja de estilos que está dentro de la carpeta css -->
+    <link rel="stylesheet" href="css/multimedia.css">
+</head>
+<body>
+
+    <!-- Cabecera de arriba con el título y el botón para volver al inicio -->
+    <header class="cabecera-web">
+        <div>
+            <h1>Montaje y Mantenimiento</h1>
+            <p>Práctica multimedia · Álvaro Andrades Aparicio (2.º SMR)</p>
+        </div>
+        <nav class="nav-volver" aria-label="Navegación principal">
+            <a href="index.html">← Volver al Portafolio</a>
+        </nav>
+    </header>
+
+    <!-- Contenido principal con galería deslizable, vídeo y audio -->
+    <main class="contenedor-multimedia">
+
+        <!-- Bloque 1: Galería horizontal deslizable que mezcla las 3 imágenes y el vídeo -->
+        <section class="bloque-multimedia" aria-label="Galería deslizable de hardware">
+            <h2>1. Galería deslizable (Imágenes y Vídeo)</h2>
+            <p class="descripcion-bloque">Desliza hacia los lados con el ratón o con el dedo, o pulsa los botones de abajo para ir pasando entre los esquemas y el vídeo.</p>
+
+            <!-- Contenedor que hace el efecto carrusel usando solo CSS -->
+            <div class="carrusel-pista">
+                <!-- Diapositiva 1 -->
+                <figure class="diapositiva" id="slide-1">
+                    <img src="img/imagen1.jpg" alt="Esquema general con las partes internas y periféricos de un ordenador">
+                    <figcaption>1 / 4 · Partes principales de un ordenador y periféricos</figcaption>
+                </figure>
+
+                <!-- Diapositiva 2 (sin espacio en el nombre del archivo) -->
+                <figure class="diapositiva" id="slide-2">
+                    <img src="img/imagen2.jpg" alt="Diagrama del panel trasero de puertos de una placa base">
+                    <figcaption>2 / 4 · Conectores traseros: PS/2, USB, HDMI, DisplayPort, LAN y audio</figcaption>
+                </figure>
+
+                <!-- Diapositiva 3 -->
+                <figure class="diapositiva" id="slide-3">
+                    <img src="img/imagen3.jpg" alt="Componentes de la placa base ASUS Strix Z270E Gaming señalados">
+                    <figcaption>3 / 4 · Placa base: zócalo LGA, ranuras RAM, PCI-E, M.2, SATA y BIOS</figcaption>
+                </figure>
+
+                <!-- Diapositiva 4: vídeo de YouTube dentro del propio carrusel -->
+                <figure class="diapositiva" id="slide-4">
+                    <div class="video-carrusel">
+                        <div class="marco-video">
+                            <iframe
+                                src="https://www.youtube.com/embed/3LnNwS6rqk8"
+                                title="Monté el PC de Batman dentro de una Batcueva real - Nate Gentile"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                    <figcaption>4 / 4 · Vídeo: Monté el PC de Batman dentro de una Batcueva real (Nate Gentile)</figcaption>
+                </figure>
+            </div>
+
+            <!-- Botones para saltar directo a cada elemento de la galería -->
+            <nav class="controles-carrusel" aria-label="Saltar a diapositiva">
+                <a href="#slide-1">1. Partes del PC</a>
+                <a href="#slide-2">2. Puertos traseros</a>
+                <a href="#slide-3">3. Placa base</a>
+                <a href="#slide-4">4. Vídeo</a>
+            </nav>
+        </section>
+
+        <!-- Bloque 2: Vídeo incrustado desde YouTube para no superar el límite de peso en GitHub -->
+        <section class="bloque-multimedia" aria-label="Vídeo de montaje">
+            <h2>2. Vídeo de montaje de PC</h2>
+            <p class="descripcion-bloque">Vídeo incrustado desde YouTube con &lt;iframe&gt; para que cargue rápido y sin problemas de tamaño en el repositorio.</p>
+
+            <div class="marco-video">
+                <iframe
+                    src="https://www.youtube.com/embed/3LnNwS6rqk8"
+                    title="Monté el PC de Batman dentro de una Batcueva real - Nate Gentile"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <p class="enlace-alternativo">
+                Si no te carga el reproductor integrado, puedes verlo en YouTube:
+                <a href="http://www.youtube.com/watch?v=3LnNwS6rqk8" target="_blank" rel="noopener">Abrir vídeo en una pestaña nueva →</a>
+            </p>
+        </section>
+
+        <!-- Bloque 3: Reproductor de audio nativo de HTML5 -->
+        <section class="bloque-multimedia" aria-label="Audio sobre hardware y mantenimiento">
+            <h2>3. Pódcast de hardware y mantenimiento</h2>
+            <p class="descripcion-bloque">Reproductor hecho con la etiqueta &lt;audio&gt; de HTML5 usando el archivo guardado en la carpeta <strong>audio/</strong>.</p>
+
+            <div class="caja-audio">
+                <!-- Si tu archivo es .m4a en lugar de .mp3, cambia la extensión y pon type="audio/mp4" -->
+                <audio controls preload="metadata">
+                    <source src="audio/podcast-hardware.mp3" type="audio/mpeg">
+                    Tu navegador no soporta la reproducción de audio en HTML5.
+                </audio>
+                <p class="resumen-audio">
+                    Repaso en formato diálogo sobre chasis ATX, diferencia entre OEM y Retail, discos HDD frente a SSD/NVMe, elección de monitor y cables (HDMI/DisplayPort y Ethernet Cat 6), y cómo el polvo provoca <em>thermal throttling</em>.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-multimedia">
+        <p>Álvaro Andrades Aparicio · Aplicaciones Web (2.º SMR) · IES Rafael Alberti</p>
+    </footer>
+
+</body>
+</html>
