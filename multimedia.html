@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Para que la página se adapte bien al ancho de cualquier móvil o tablet -->
+    <!-- Para que la página se adapte bien a pantallas de móvil o tablet -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Montaje y Mantenimiento - Álvaro Andrades Aparicio</title>
     <!-- Cargamos la hoja de estilos que está en la carpeta css -->
@@ -13,7 +13,7 @@
 
     <div class="envoltura">
 
-        <!-- Cabecera principal con accesos rápidos a cada sección y botón de vuelta -->
+        <!-- Cabecera principal con accesos rápidos y botón para volver al portafolio -->
         <header class="cabecera-web">
             <div class="cabecera-info">
                 <span class="etiqueta-modulo">
@@ -62,7 +62,7 @@
                     </p>
                 </div>
 
-                <!-- Ficha resumen con los componentes reales del montaje -->
+                <!-- Ficha lateral con los componentes reales del montaje -->
                 <aside class="ficha-componentes" aria-label="Componentes del ordenador del vídeo">
                     <h3>Hardware del montaje</h3>
                     <ul class="lista-specs">
@@ -114,7 +114,7 @@
                 <div class="contenido-podcast">
                     <p class="titulo-episodio">Hardware explicado para humanos: chasis, almacenamiento, pantallas y limpieza</p>
 
-                    <!-- Reproductor nativo del navegador; si tu archivo tiene otro nombre o extensión, cámbialo aquí -->
+                    <!-- Si tu archivo en audio/ tiene otro nombre o extensión, cámbialo aquí -->
                     <audio controls preload="metadata">
                         <source src="audio/podcast-hardware.mp3" type="audio/mpeg">
                         Tu navegador no permite reproducir este audio.
@@ -138,42 +138,52 @@
                 <span class="badge-seccion">Imágenes</span>
                 <h2>Galería</h2>
                 <p class="descripcion-seccion">
-                    Las fotos pasan solas cada 6 segundos. También puedes cambiarlas con las flechas, los botones de abajo o deslizando con el dedo en el móvil; si pasas el ratón por encima o pulsas Pausar, se detiene para ver cada imagen con calma.
+                    Las fotos pasan solas cada 6 segundos. También puedes cambiarlas cuando quieras con las flechas, los botones de abajo o deslizando con el dedo en el móvil, y pulsar Pausar si quieres detener el avance.
                 </p>
             </div>
 
-            <!-- Barra que marca visualmente los 6 segundos antes del siguiente cambio -->
+            <!-- Barra que muestra el tiempo que falta para pasar a la siguiente foto -->
             <div class="barra-progreso" aria-hidden="true">
                 <div class="barra-progreso-relleno" id="barra-progreso"></div>
             </div>
 
-            <!-- Visor principal de las diapositivas -->
+            <!-- Visor principal con sus 5 diapositivas encajadas dentro de .marco-imagen -->
             <div class="carrusel-visor" id="carrusel-visor" tabindex="0" aria-roledescription="carrusel" aria-label="Esquemas y fotos de hardware">
                 <button type="button" class="flecha-carrusel flecha-izq" id="btn-anterior" aria-label="Imagen anterior">‹</button>
 
                 <div class="carrusel-pista" id="carrusel-pista">
                     <figure class="diapositiva">
-                        <img src="img/imagen1.jpg" alt="Esquema general con las partes internas y periféricos de un ordenador">
+                        <div class="marco-imagen">
+                            <img src="img/imagen1.jpg" alt="Esquema general con las partes internas y periféricos de un ordenador">
+                        </div>
                         <figcaption>Partes principales de un ordenador y sus periféricos más habituales</figcaption>
                     </figure>
 
                     <figure class="diapositiva">
-                        <img src="img/imagen2.jpg" alt="Diagrama del panel trasero de puertos de una placa base">
+                        <div class="marco-imagen">
+                            <img src="img/imagen2.jpg" alt="Diagrama del panel trasero de puertos de una placa base">
+                        </div>
                         <figcaption>Panel trasero de la placa base: PS/2, USB 2.0/3.0, VGA, DVI, HDMI, DisplayPort, LAN y audio</figcaption>
                     </figure>
 
                     <figure class="diapositiva">
-                        <img src="img/imagen3.jpg" alt="Componentes de la placa base ASUS Strix Z270E Gaming señalados">
+                        <div class="marco-imagen">
+                            <img src="img/imagen3.jpg" alt="Componentes de la placa base ASUS Strix Z270E Gaming señalados">
+                        </div>
                         <figcaption>Mapa de una placa base: zócalo LGA, VRM, ranuras RAM, PCI-E, M.2, SATA, pila y BIOS</figcaption>
                     </figure>
 
                     <figure class="diapositiva">
-                        <img src="img/imagen4.jpg" alt="Interior de un ordenador abierto sobre una mesa de taller con fuente y cableado SATA">
+                        <div class="marco-imagen">
+                            <img src="img/imagen4.jpg" alt="Interior de un ordenador abierto sobre una mesa de taller con fuente y cableado SATA">
+                        </div>
                         <figcaption>Montaje y revisión real en taller: placa base, disipador AMD, fuente de alimentación y cableado SATA</figcaption>
                     </figure>
 
                     <figure class="diapositiva">
-                        <img src="img/imagen5.jpg" alt="Escritorio de trabajo con monitor principal, portátil, teclado compacto y auriculares">
+                        <div class="marco-imagen">
+                            <img src="img/imagen5.jpg" alt="Escritorio de trabajo con monitor principal, portátil, teclado compacto y auriculares">
+                        </div>
                         <figcaption>Puesto de trabajo organizado con doble pantalla, teclado compacto, ratón ergonómico y micrófono</figcaption>
                     </figure>
                 </div>
@@ -181,7 +191,7 @@
                 <button type="button" class="flecha-carrusel flecha-der" id="btn-siguiente" aria-label="Imagen siguiente">›</button>
             </div>
 
-            <!-- Controles inferiores: contador, pausa y botones directos a cada foto (no mueven la pantalla) -->
+            <!-- Controles alineados juntos a la izquierda: contador, Pausar y los 5 botones -->
             <div class="barra-controles-galeria">
                 <div class="estado-galeria">
                     <span class="contador-slide" id="contador-slide">1 / 5</span>
@@ -198,40 +208,6 @@
             </div>
         </section>
 
-        <!-- BLOQUE EXTRA: CUATRO PUNTOS RÁPIDOS DE MANTENIMIENTO -->
-        <section class="tarjeta-seccion" aria-label="Consejos rápidos de mantenimiento">
-            <div class="cabecera-seccion">
-                <span class="badge-seccion">Repaso rápido</span>
-                <h2>Claves de mantenimiento preventivo</h2>
-            </div>
-
-            <div class="rejilla-claves">
-                <article class="tarjeta-clave">
-                    <span class="icono-clave" aria-hidden="true">🧊</span>
-                    <h3>Flujo de aire y chasis</h3>
-                    <p>Una caja con buen espacio y ventilación evita que el calor se acumule en el procesador y la gráfica.</p>
-                </article>
-
-                <article class="tarjeta-clave">
-                    <span class="icono-clave" aria-hidden="true">💾</span>
-                    <h3>SSD NVMe y GPT</h3>
-                    <p>Instalar el sistema en un SSD M.2 con tabla de particiones GPT mejora muchísimo el arranque frente a un HDD mecánico.</p>
-                </article>
-
-                <article class="tarjeta-clave">
-                    <span class="icono-clave" aria-hidden="true">🔌</span>
-                    <h3>Cables correctos</h3>
-                    <p>Conecta el monitor directamente a la tarjeta gráfica por HDMI o DisplayPort, y prioriza cable Ethernet Cat 6 frente al Wi-Fi.</p>
-                </article>
-
-                <article class="tarjeta-clave">
-                    <span class="icono-clave" aria-hidden="true">🧹</span>
-                    <h3>Limpieza del polvo</h3>
-                    <p>Limpiar filtros y ventiladores cada pocos meses evita el thermal throttling y alarga la vida de los componentes.</p>
-                </article>
-            </div>
-        </section>
-
         <!-- Pie de página -->
         <footer class="pie-multimedia">
             <p>Álvaro Andrades Aparicio · Aplicaciones Web (2.º SMR) · IES Rafael Alberti</p>
@@ -239,7 +215,7 @@
 
     </div>
 
-    <!-- Script sencillo para controlar la galería sin recargar ni saltar la página -->
+    <!-- Script para controlar la galería y el avance automático sin interrupciones al pasar el ratón -->
     <script>
         const diapositivas = document.querySelectorAll('.diapositiva');
         const pista = document.getElementById('carrusel-pista');
@@ -251,17 +227,16 @@
         const barraProgreso = document.getElementById('barra-progreso');
         const visor = document.getElementById('carrusel-visor');
 
-        const TIEMPO_CAMBIO = 6000; // 6 segundos en cada imagen para dar tiempo a verla
-        const TICK = 100;           // cada 100 ms actualizamos la barra de progreso
+        const TIEMPO_CAMBIO = 6000; // 6 segundos por cada imagen
         const total = diapositivas.length;
 
         let indiceActual = 0;
         let tiempoPasado = 0;
+        let ultimoTiempo = null;
         let pausadoManual = false;
-        let pausadoRaton = false;
         let inicioToqueX = 0;
 
-        // Mueve la fila de fotos hacia el lado según la imagen elegida
+        // Mueve la galería a la foto elegida y marca el botón correspondiente
         function actualizarVista() {
             pista.style.transform = `translateX(-${indiceActual * 100}%)`;
             contador.textContent = `${indiceActual + 1} / ${total}`;
@@ -273,11 +248,11 @@
             });
         }
 
-        // Cambia a la foto pedida y vuelve a poner la barra de tiempo a cero
+        // Cambia de imagen y pone la barra de tiempo otra vez a cero al instante
         function irASlide(nuevoIndice) {
             indiceActual = (nuevoIndice + total) % total;
             tiempoPasado = 0;
-            barraProgreso.style.transition = 'none';
+            ultimoTiempo = performance.now();
             barraProgreso.style.width = '0%';
             actualizarVista();
         }
@@ -291,22 +266,15 @@
             });
         });
 
+        // Solo se detiene cuando se pulsa este botón
         btnPausa.addEventListener('click', () => {
             pausadoManual = !pausadoManual;
+            ultimoTiempo = performance.now();
             btnPausa.textContent = pausadoManual ? '▶ Reanudar' : '❚❚ Pausar';
             btnPausa.setAttribute('aria-pressed', String(pausadoManual));
         });
 
-        // Pausa automática cuando el ratón está encima de la foto
-        visor.addEventListener('mouseenter', () => {
-            pausadoRaton = true;
-        });
-
-        visor.addEventListener('mouseleave', () => {
-            pausadoRaton = false;
-        });
-
-        // Permite deslizar con el dedo hacia los lados en móvil
+        // Permite deslizar con el dedo en pantallas táctiles
         visor.addEventListener('touchstart', (e) => {
             inicioToqueX = e.changedTouches[0].screenX;
         }, { passive: true });
@@ -318,7 +286,7 @@
             }
         }, { passive: true });
 
-        // También responde a las flechas izquierda y derecha del teclado si se enfoca el visor
+        // Flechas izquierda y derecha del teclado si enfocas la galería
         visor.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') {
                 irASlide(indiceActual + 1);
@@ -327,20 +295,38 @@
             }
         });
 
-        // Cuenta atrás que va llenando la barra y cambia la foto al llegar a 6 segundos
-        setInterval(() => {
-            if (document.hidden || pausadoManual || pausadoRaton) return;
+        // Al volver de otra pestaña evitamos saltos raros en la barra
+        document.addEventListener('visibilitychange', () => {
+            ultimoTiempo = performance.now();
+        });
 
-            tiempoPasado += TICK;
-            barraProgreso.style.transition = 'width 0.1s linear';
-            barraProgreso.style.width = `${Math.min((tiempoPasado / TIEMPO_CAMBIO) * 100, 100)}%`;
-
-            if (tiempoPasado >= TIEMPO_CAMBIO) {
-                irASlide(indiceActual + 1);
+        // Avance continuo con requestAnimationFrame (sigue funcionando aunque tengas el ratón encima)
+        function animar(ahora) {
+            if (ultimoTiempo === null) {
+                ultimoTiempo = ahora;
             }
-        }, TICK);
+
+            const delta = ahora - ultimoTiempo;
+            ultimoTiempo = ahora;
+
+            if (!pausadoManual && !document.hidden) {
+                if (delta < 500) {
+                    tiempoPasado += delta;
+                }
+
+                const porcentaje = Math.min((tiempoPasado / TIEMPO_CAMBIO) * 100, 100);
+                barraProgreso.style.width = `${porcentaje}%`;
+
+                if (tiempoPasado >= TIEMPO_CAMBIO) {
+                    irASlide(indiceActual + 1);
+                }
+            }
+
+            requestAnimationFrame(animar);
+        }
 
         actualizarVista();
+        requestAnimationFrame(animar);
     </script>
 
 </body>
