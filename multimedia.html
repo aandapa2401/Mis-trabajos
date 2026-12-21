@@ -1,129 +1,347 @@
 <!DOCTYPE html>
-<!-- Documento HTML5 en español -->
+<!-- Indicamos que es HTML5 y que el idioma es español -->
 <html lang="es">
 <head>
-    <!-- UTF-8 para que salgan bien las tildes y la ñ -->
     <meta charset="UTF-8">
-    <!-- Ajusta la página al tamaño de pantallas de móvil -->
+    <!-- Para que la página se adapte bien al ancho de cualquier móvil o tablet -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título de la pestaña del navegador -->
-    <title>Montaje y Mantenimiento - Multimedia</title>
-    <!-- Enlazamos la hoja de estilos que está dentro de la carpeta css -->
+    <title>Montaje y Mantenimiento - Álvaro Andrades Aparicio</title>
+    <!-- Cargamos la hoja de estilos que está en la carpeta css -->
     <link rel="stylesheet" href="css/multimedia.css">
 </head>
 <body>
 
-    <!-- Cabecera de arriba con el título y el botón para volver al inicio -->
-    <header class="cabecera-web">
-        <div>
-            <h1>Montaje y Mantenimiento</h1>
-            <p>Práctica multimedia · Álvaro Andrades Aparicio (2.º SMR)</p>
-        </div>
-        <nav class="nav-volver" aria-label="Navegación principal">
-            <a href="index.html">← Volver al Portafolio</a>
-        </nav>
-    </header>
+    <div class="envoltura">
 
-    <!-- Contenido principal con galería deslizable, vídeo y audio -->
-    <main class="contenedor-multimedia">
-
-        <!-- Bloque 1: Galería horizontal deslizable que mezcla las 3 imágenes y el vídeo -->
-        <section class="bloque-multimedia" aria-label="Galería deslizable de hardware">
-            <h2>1. Galería deslizable (Imágenes y Vídeo)</h2>
-            <p class="descripcion-bloque">Desliza hacia los lados con el ratón o con el dedo, o pulsa los botones de abajo para ir pasando entre los esquemas y el vídeo.</p>
-
-            <!-- Contenedor que hace el efecto carrusel usando solo CSS -->
-            <div class="carrusel-pista">
-                <!-- Diapositiva 1 -->
-                <figure class="diapositiva" id="slide-1">
-                    <img src="img/imagen1.jpg" alt="Esquema general con las partes internas y periféricos de un ordenador">
-                    <figcaption>1 / 4 · Partes principales de un ordenador y periféricos</figcaption>
-                </figure>
-
-                <!-- Diapositiva 2 (sin espacio en el nombre del archivo) -->
-                <figure class="diapositiva" id="slide-2">
-                    <img src="img/imagen2.jpg" alt="Diagrama del panel trasero de puertos de una placa base">
-                    <figcaption>2 / 4 · Conectores traseros: PS/2, USB, HDMI, DisplayPort, LAN y audio</figcaption>
-                </figure>
-
-                <!-- Diapositiva 3 -->
-                <figure class="diapositiva" id="slide-3">
-                    <img src="img/imagen3.jpg" alt="Componentes de la placa base ASUS Strix Z270E Gaming señalados">
-                    <figcaption>3 / 4 · Placa base: zócalo LGA, ranuras RAM, PCI-E, M.2, SATA y BIOS</figcaption>
-                </figure>
-
-                <!-- Diapositiva 4: vídeo de YouTube dentro del propio carrusel -->
-                <figure class="diapositiva" id="slide-4">
-                    <div class="video-carrusel">
-                        <div class="marco-video">
-                            <iframe
-                                src="https://www.youtube.com/embed/3LnNwS6rqk8"
-                                title="Monté el PC de Batman dentro de una Batcueva real - Nate Gentile"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-                    <figcaption>4 / 4 · Vídeo: Monté el PC de Batman dentro de una Batcueva real (Nate Gentile)</figcaption>
-                </figure>
+        <!-- Cabecera principal con accesos rápidos a cada sección y botón de vuelta -->
+        <header class="cabecera-web">
+            <div class="cabecera-info">
+                <span class="etiqueta-modulo">
+                    <span class="led-estado" aria-hidden="true"></span>
+                    2.º SMR · Aplicaciones Web
+                </span>
+                <h1>Montaje y Mantenimiento</h1>
+                <p>Álvaro Andrades Aparicio · Vídeo, pódcast y galería de hardware</p>
             </div>
 
-            <!-- Botones para saltar directo a cada elemento de la galería -->
-            <nav class="controles-carrusel" aria-label="Saltar a diapositiva">
-                <a href="#slide-1">1. Partes del PC</a>
-                <a href="#slide-2">2. Puertos traseros</a>
-                <a href="#slide-3">3. Placa base</a>
-                <a href="#slide-4">4. Vídeo</a>
-            </nav>
-        </section>
-
-        <!-- Bloque 2: Vídeo incrustado desde YouTube para no superar el límite de peso en GitHub -->
-        <section class="bloque-multimedia" aria-label="Vídeo de montaje">
-            <h2>2. Vídeo de montaje de PC</h2>
-            <p class="descripcion-bloque">Vídeo incrustado desde YouTube con &lt;iframe&gt; para que cargue rápido y sin problemas de tamaño en el repositorio.</p>
-
-            <div class="marco-video">
-                <iframe
-                    src="https://www.youtube.com/embed/3LnNwS6rqk8"
-                    title="Monté el PC de Batman dentro de una Batcueva real - Nate Gentile"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
+            <div class="cabecera-acciones">
+                <nav class="nav-secciones" aria-label="Ir a una sección">
+                    <a href="#video">Vídeo</a>
+                    <a href="#audio">Pódcast</a>
+                    <a href="#galeria">Galería</a>
+                </nav>
+                <a class="btn-volver" href="index.html">← Volver al Portafolio</a>
             </div>
+        </header>
 
-            <p class="enlace-alternativo">
-                Si no te carga el reproductor integrado, puedes verlo en YouTube:
-                <a href="http://www.youtube.com/watch?v=3LnNwS6rqk8" target="_blank" rel="noopener">Abrir vídeo en una pestaña nueva →</a>
-            </p>
-        </section>
-
-        <!-- Bloque 3: Reproductor de audio nativo de HTML5 -->
-        <section class="bloque-multimedia" aria-label="Audio sobre hardware y mantenimiento">
-            <h2>3. Pódcast de hardware y mantenimiento</h2>
-            <p class="descripcion-bloque">Reproductor hecho con la etiqueta &lt;audio&gt; de HTML5 usando el archivo guardado en la carpeta <strong>audio/</strong>.</p>
-
-            <div class="caja-audio">
-                <!-- Si tu archivo es .m4a en lugar de .mp3, cambia la extensión y pon type="audio/mp4" -->
-                <audio controls preload="metadata">
-                    <source src="audio/podcast-hardware.mp3" type="audio/mpeg">
-                    Tu navegador no soporta la reproducción de audio en HTML5.
-                </audio>
-                <p class="resumen-audio">
-                    Repaso en formato diálogo sobre chasis ATX, diferencia entre OEM y Retail, discos HDD frente a SSD/NVMe, elección de monitor y cables (HDMI/DisplayPort y Ethernet Cat 6), y cómo el polvo provoca <em>thermal throttling</em>.
+        <!-- SECCIÓN 1: VÍDEO PRINCIPAL -->
+        <section class="tarjeta-seccion" id="video" aria-label="Vídeo de montaje de PC">
+            <div class="cabecera-seccion">
+                <span class="badge-seccion">Vídeo</span>
+                <h2>Vídeo de montaje de PC</h2>
+                <p class="descripcion-seccion">
+                    Nate Gentile enseña cómo construyó un ordenador gaming inspirado en la Batcueva dentro de una mesa hecha a medida. En el vídeo repasa el montaje de la placa base, los tubos de la refrigeración líquida personalizada, el cableado y la conexión de ocho monitores.
                 </p>
             </div>
+
+            <div class="layout-video">
+                <div>
+                    <div class="marco-video">
+                        <iframe
+                            src="https://www.youtube.com/embed/3LnNwS6rqk8"
+                            title="Monté el PC de Batman dentro de una Batcueva real - Nate Gentile"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <p class="enlace-youtube">
+                        ¿No te carga el vídeo aquí?
+                        <a href="https://www.youtube.com/watch?v=3LnNwS6rqk8" target="_blank" rel="noopener">Ábrelo directamente en YouTube →</a>
+                    </p>
+                </div>
+
+                <!-- Ficha resumen con los componentes reales del montaje -->
+                <aside class="ficha-componentes" aria-label="Componentes del ordenador del vídeo">
+                    <h3>Hardware del montaje</h3>
+                    <ul class="lista-specs">
+                        <li>
+                            <span class="spec-nombre">Placa base</span>
+                            <span class="spec-valor">ASUS ROG Crosshair X870E Extreme</span>
+                        </li>
+                        <li>
+                            <span class="spec-nombre">Procesador</span>
+                            <span class="spec-valor">AMD Ryzen 7 9850X3D</span>
+                        </li>
+                        <li>
+                            <span class="spec-nombre">Memoria RAM</span>
+                            <span class="spec-valor">Corsair DDR5 Vengeance</span>
+                        </li>
+                        <li>
+                            <span class="spec-nombre">Tarjetas gráficas</span>
+                            <span class="spec-valor">2× ASUS TUF Radeon RX 9070 XT</span>
+                        </li>
+                        <li>
+                            <span class="spec-nombre">Refrigeración líquida</span>
+                            <span class="spec-valor">Alphacool Apex 1 AM5 (custom)</span>
+                        </li>
+                        <li>
+                            <span class="spec-nombre">Fuente de alimentación</span>
+                            <span class="spec-valor">Seasonic Prime TX-1600 Noctua</span>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
         </section>
 
-    </main>
+        <!-- SECCIÓN 2: AUDIO / PÓDCAST -->
+        <section class="tarjeta-seccion" id="audio" aria-label="Pódcast de hardware y mantenimiento">
+            <div class="cabecera-seccion">
+                <span class="badge-seccion">Audio</span>
+                <h2>Pódcast de hardware y mantenimiento</h2>
+                <p class="descripcion-seccion">
+                    Episodio en formato charla donde se repasan de forma sencilla las piezas clave de un ordenador, cómo elegir componentes y el mantenimiento básico para evitar pérdidas de rendimiento.
+                </p>
+            </div>
 
-    <!-- Pie de página -->
-    <footer class="pie-multimedia">
-        <p>Álvaro Andrades Aparicio · Aplicaciones Web (2.º SMR) · IES Rafael Alberti</p>
-    </footer>
+            <div class="panel-podcast">
+                <div class="portada-podcast" aria-hidden="true">
+                    <span class="icono-micro">🎙️</span>
+                    <span>Episodio</span>
+                </div>
+
+                <div class="contenido-podcast">
+                    <p class="titulo-episodio">Hardware explicado para humanos: chasis, almacenamiento, pantallas y limpieza</p>
+
+                    <!-- Reproductor nativo del navegador; si tu archivo tiene otro nombre o extensión, cámbialo aquí -->
+                    <audio controls preload="metadata">
+                        <source src="audio/podcast-hardware.mp3" type="audio/mpeg">
+                        Tu navegador no permite reproducir este audio.
+                    </audio>
+
+                    <div class="temas-podcast" aria-label="Temas tratados en el pódcast">
+                        <span class="chip-tema">Chasis ATX / Mini-ITX</span>
+                        <span class="chip-tema">OEM vs Retail</span>
+                        <span class="chip-tema">HDD · SATA · NVMe</span>
+                        <span class="chip-tema">Paneles IPS / VA / TN</span>
+                        <span class="chip-tema">Ethernet Cat 6</span>
+                        <span class="chip-tema">Polvo y throttling</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GALERÍA DE 5 IMÁGENES -->
+        <section class="tarjeta-seccion" id="galeria" aria-label="Galería de imágenes">
+            <div class="cabecera-seccion">
+                <span class="badge-seccion">Imágenes</span>
+                <h2>Galería</h2>
+                <p class="descripcion-seccion">
+                    Las fotos pasan solas cada 6 segundos. También puedes cambiarlas con las flechas, los botones de abajo o deslizando con el dedo en el móvil; si pasas el ratón por encima o pulsas Pausar, se detiene para ver cada imagen con calma.
+                </p>
+            </div>
+
+            <!-- Barra que marca visualmente los 6 segundos antes del siguiente cambio -->
+            <div class="barra-progreso" aria-hidden="true">
+                <div class="barra-progreso-relleno" id="barra-progreso"></div>
+            </div>
+
+            <!-- Visor principal de las diapositivas -->
+            <div class="carrusel-visor" id="carrusel-visor" tabindex="0" aria-roledescription="carrusel" aria-label="Esquemas y fotos de hardware">
+                <button type="button" class="flecha-carrusel flecha-izq" id="btn-anterior" aria-label="Imagen anterior">‹</button>
+
+                <div class="carrusel-pista" id="carrusel-pista">
+                    <figure class="diapositiva">
+                        <img src="img/imagen1.jpg" alt="Esquema general con las partes internas y periféricos de un ordenador">
+                        <figcaption>Partes principales de un ordenador y sus periféricos más habituales</figcaption>
+                    </figure>
+
+                    <figure class="diapositiva">
+                        <img src="img/imagen2.jpg" alt="Diagrama del panel trasero de puertos de una placa base">
+                        <figcaption>Panel trasero de la placa base: PS/2, USB 2.0/3.0, VGA, DVI, HDMI, DisplayPort, LAN y audio</figcaption>
+                    </figure>
+
+                    <figure class="diapositiva">
+                        <img src="img/imagen3.jpg" alt="Componentes de la placa base ASUS Strix Z270E Gaming señalados">
+                        <figcaption>Mapa de una placa base: zócalo LGA, VRM, ranuras RAM, PCI-E, M.2, SATA, pila y BIOS</figcaption>
+                    </figure>
+
+                    <figure class="diapositiva">
+                        <img src="img/imagen4.jpg" alt="Interior de un ordenador abierto sobre una mesa de taller con fuente y cableado SATA">
+                        <figcaption>Montaje y revisión real en taller: placa base, disipador AMD, fuente de alimentación y cableado SATA</figcaption>
+                    </figure>
+
+                    <figure class="diapositiva">
+                        <img src="img/imagen5.jpg" alt="Escritorio de trabajo con monitor principal, portátil, teclado compacto y auriculares">
+                        <figcaption>Puesto de trabajo organizado con doble pantalla, teclado compacto, ratón ergonómico y micrófono</figcaption>
+                    </figure>
+                </div>
+
+                <button type="button" class="flecha-carrusel flecha-der" id="btn-siguiente" aria-label="Imagen siguiente">›</button>
+            </div>
+
+            <!-- Controles inferiores: contador, pausa y botones directos a cada foto (no mueven la pantalla) -->
+            <div class="barra-controles-galeria">
+                <div class="estado-galeria">
+                    <span class="contador-slide" id="contador-slide">1 / 5</span>
+                    <button type="button" class="btn-pausa" id="btn-pausa" aria-pressed="false">❚❚ Pausar</button>
+                </div>
+
+                <div class="selector-slides" aria-label="Elegir imagen">
+                    <button type="button" class="boton-slide activo" data-index="0">1. Partes del PC</button>
+                    <button type="button" class="boton-slide" data-index="1">2. Puertos</button>
+                    <button type="button" class="boton-slide" data-index="2">3. Placa base</button>
+                    <button type="button" class="boton-slide" data-index="3">4. Taller</button>
+                    <button type="button" class="boton-slide" data-index="4">5. Setup</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOQUE EXTRA: CUATRO PUNTOS RÁPIDOS DE MANTENIMIENTO -->
+        <section class="tarjeta-seccion" aria-label="Consejos rápidos de mantenimiento">
+            <div class="cabecera-seccion">
+                <span class="badge-seccion">Repaso rápido</span>
+                <h2>Claves de mantenimiento preventivo</h2>
+            </div>
+
+            <div class="rejilla-claves">
+                <article class="tarjeta-clave">
+                    <span class="icono-clave" aria-hidden="true">🧊</span>
+                    <h3>Flujo de aire y chasis</h3>
+                    <p>Una caja con buen espacio y ventilación evita que el calor se acumule en el procesador y la gráfica.</p>
+                </article>
+
+                <article class="tarjeta-clave">
+                    <span class="icono-clave" aria-hidden="true">💾</span>
+                    <h3>SSD NVMe y GPT</h3>
+                    <p>Instalar el sistema en un SSD M.2 con tabla de particiones GPT mejora muchísimo el arranque frente a un HDD mecánico.</p>
+                </article>
+
+                <article class="tarjeta-clave">
+                    <span class="icono-clave" aria-hidden="true">🔌</span>
+                    <h3>Cables correctos</h3>
+                    <p>Conecta el monitor directamente a la tarjeta gráfica por HDMI o DisplayPort, y prioriza cable Ethernet Cat 6 frente al Wi-Fi.</p>
+                </article>
+
+                <article class="tarjeta-clave">
+                    <span class="icono-clave" aria-hidden="true">🧹</span>
+                    <h3>Limpieza del polvo</h3>
+                    <p>Limpiar filtros y ventiladores cada pocos meses evita el thermal throttling y alarga la vida de los componentes.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="pie-multimedia">
+            <p>Álvaro Andrades Aparicio · Aplicaciones Web (2.º SMR) · IES Rafael Alberti</p>
+        </footer>
+
+    </div>
+
+    <!-- Script sencillo para controlar la galería sin recargar ni saltar la página -->
+    <script>
+        const diapositivas = document.querySelectorAll('.diapositiva');
+        const pista = document.getElementById('carrusel-pista');
+        const botonesMini = document.querySelectorAll('.boton-slide');
+        const btnAnterior = document.getElementById('btn-anterior');
+        const btnSiguiente = document.getElementById('btn-siguiente');
+        const btnPausa = document.getElementById('btn-pausa');
+        const contador = document.getElementById('contador-slide');
+        const barraProgreso = document.getElementById('barra-progreso');
+        const visor = document.getElementById('carrusel-visor');
+
+        const TIEMPO_CAMBIO = 6000; // 6 segundos en cada imagen para dar tiempo a verla
+        const TICK = 100;           // cada 100 ms actualizamos la barra de progreso
+        const total = diapositivas.length;
+
+        let indiceActual = 0;
+        let tiempoPasado = 0;
+        let pausadoManual = false;
+        let pausadoRaton = false;
+        let inicioToqueX = 0;
+
+        // Mueve la fila de fotos hacia el lado según la imagen elegida
+        function actualizarVista() {
+            pista.style.transform = `translateX(-${indiceActual * 100}%)`;
+            contador.textContent = `${indiceActual + 1} / ${total}`;
+
+            botonesMini.forEach((boton, i) => {
+                const activo = i === indiceActual;
+                boton.classList.toggle('activo', activo);
+                boton.setAttribute('aria-current', activo ? 'true' : 'false');
+            });
+        }
+
+        // Cambia a la foto pedida y vuelve a poner la barra de tiempo a cero
+        function irASlide(nuevoIndice) {
+            indiceActual = (nuevoIndice + total) % total;
+            tiempoPasado = 0;
+            barraProgreso.style.transition = 'none';
+            barraProgreso.style.width = '0%';
+            actualizarVista();
+        }
+
+        btnAnterior.addEventListener('click', () => irASlide(indiceActual - 1));
+        btnSiguiente.addEventListener('click', () => irASlide(indiceActual + 1));
+
+        botonesMini.forEach((boton) => {
+            boton.addEventListener('click', () => {
+                irASlide(Number(boton.dataset.index));
+            });
+        });
+
+        btnPausa.addEventListener('click', () => {
+            pausadoManual = !pausadoManual;
+            btnPausa.textContent = pausadoManual ? '▶ Reanudar' : '❚❚ Pausar';
+            btnPausa.setAttribute('aria-pressed', String(pausadoManual));
+        });
+
+        // Pausa automática cuando el ratón está encima de la foto
+        visor.addEventListener('mouseenter', () => {
+            pausadoRaton = true;
+        });
+
+        visor.addEventListener('mouseleave', () => {
+            pausadoRaton = false;
+        });
+
+        // Permite deslizar con el dedo hacia los lados en móvil
+        visor.addEventListener('touchstart', (e) => {
+            inicioToqueX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        visor.addEventListener('touchend', (e) => {
+            const diferencia = inicioToqueX - e.changedTouches[0].screenX;
+            if (Math.abs(diferencia) > 50) {
+                irASlide(diferencia > 0 ? indiceActual + 1 : indiceActual - 1);
+            }
+        }, { passive: true });
+
+        // También responde a las flechas izquierda y derecha del teclado si se enfoca el visor
+        visor.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                irASlide(indiceActual + 1);
+            } else if (e.key === 'ArrowLeft') {
+                irASlide(indiceActual - 1);
+            }
+        });
+
+        // Cuenta atrás que va llenando la barra y cambia la foto al llegar a 6 segundos
+        setInterval(() => {
+            if (document.hidden || pausadoManual || pausadoRaton) return;
+
+            tiempoPasado += TICK;
+            barraProgreso.style.transition = 'width 0.1s linear';
+            barraProgreso.style.width = `${Math.min((tiempoPasado / TIEMPO_CAMBIO) * 100, 100)}%`;
+
+            if (tiempoPasado >= TIEMPO_CAMBIO) {
+                irASlide(indiceActual + 1);
+            }
+        }, TICK);
+
+        actualizarVista();
+    </script>
 
 </body>
 </html>
