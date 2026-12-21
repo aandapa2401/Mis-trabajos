@@ -1,0 +1,275 @@
+/* Colores principales guardados aquí arriba para usarlos fácil en toda la página */
+:root {
+    --fondo-gradiente: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+    --fondo-tarjeta: #ffffff;
+    --fondo-suave: #f8fafc;
+    --color-primario: #2563eb;
+    --texto-oscuro: #0f172a;
+    --texto-gris: #475569;
+    --borde-suave: #cbd5e1;
+}
+
+/* Quitamos los márgenes que trae el navegador y usamos border-box para que los tamaños no se descuadren */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo base del cuerpo de la web */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    background: var(--fondo-gradiente);
+    color: var(--texto-oscuro);
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+}
+
+/* Barra superior con el título de la práctica y el botón de volver al portafolio */
+.cabecera-web {
+    max-width: 920px;
+    margin: 0 auto 22px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 14px;
+    padding: 22px 26px;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Título con degradado azul y rosa a juego con el portafolio */
+.cabecera-web h1 {
+    font-size: 1.65rem;
+    background: linear-gradient(90deg, #38bdf8, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cabecera-web p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+/* Botón para volver atrás */
+.nav-volver a {
+    display: inline-block;
+    text-decoration: none;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1.5px solid #38bdf8;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-volver a:hover {
+    background: rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Contenedor principal que agrupa las secciones una debajo de otra */
+.contenedor-multimedia {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Cada bloque blanco de la página */
+.bloque-multimedia {
+    background-color: var(--fondo-tarjeta);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+}
+
+.bloque-multimedia h2 {
+    font-size: 1.3rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.descripcion-bloque {
+    color: var(--texto-gris);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+/* Pista horizontal del carrusel: se puede deslizar con el dedo, el ratón o la barra inferior */
+.carrusel-pista {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 16px;
+    padding-bottom: 12px;
+}
+
+/* Hacemos más visible la barra horizontal para pasar las diapositivas en PC */
+.carrusel-pista::-webkit-scrollbar {
+    height: 10px;
+}
+
+.carrusel-pista::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 999px;
+}
+
+.carrusel-pista::-webkit-scrollbar-thumb {
+    background: var(--color-primario);
+    border-radius: 999px;
+}
+
+/* Cada diapositiva ocupa todo el ancho del bloque y se encaja al dejar de deslizar */
+.diapositiva {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    background-color: var(--fondo-suave);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* object-fit: contain evita que se recorten los textos o las etiquetas de los esquemas */
+.diapositiva img {
+    max-width: 100%;
+    max-height: 410px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+}
+
+.diapositiva figcaption {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+    text-align: center;
+}
+
+/* Botones de abajo para saltar directo a cualquier foto o al vídeo */
+.controles-carrusel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.controles-carrusel a {
+    text-decoration: none;
+    background-color: #eff6ff;
+    color: var(--color-primario);
+    border: 1.5px solid #bfdbfe;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.controles-carrusel a:hover {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border-color: var(--color-primario);
+}
+
+/* Mantiene el vídeo en formato 16:9 en cualquier pantalla sin deformarse */
+.marco-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid var(--borde-suave);
+    background-color: #000000;
+}
+
+.marco-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Ajuste para que el vídeo dentro del carrusel no quede gigante en pantallas anchas */
+.video-carrusel {
+    width: 100%;
+    max-width: 680px;
+}
+
+/* Pequeño enlace de apoyo debajo del vídeo por si alguien quiere abrirlo directo en YouTube */
+.enlace-alternativo {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--texto-gris);
+}
+
+.enlace-alternativo a {
+    color: var(--color-primario);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-alternativo a:hover {
+    text-decoration: underline;
+}
+
+/* Caja donde va el reproductor de audio */
+.caja-audio {
+    background-color: var(--fondo-suave);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.caja-audio audio {
+    width: 100%;
+}
+
+.resumen-audio {
+    font-size: 0.88rem;
+    color: var(--texto-gris);
+}
+
+/* Pie de página inferior */
+.pie-multimedia {
+    max-width: 920px;
+    margin: 22px auto 0;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+}
+
+/* En móvil reducimos un poco el relleno y la altura máxima de las imágenes */
+@media (max-width: 640px) {
+    .bloque-multimedia {
+        padding: 20px 16px;
+    }
+
+    .diapositiva img {
+        max-height: 290px;
+    }
+}
